@@ -1,0 +1,58 @@
+'use client'
+
+import Link from 'next/link'
+import { useState } from 'react'
+
+import { Button } from '@/components/ui/button'
+import { Overlay } from '@/components/ui/overlay'
+
+type MobileMenuProps = {
+  /** Copy comes in as props: a client component cannot call getDictionary(). */
+  openLabel: string
+  closeLabel: string
+  items: ReadonlyArray<{ href: string; label: string }>
+}
+
+/**
+ * The navbar's only client island. The bar itself, its links and the CTA stay on the
+ * server — this exists because a menu has open/closed state, and nothing else does
+ * (.agents/03-architecture.md).
+ *
+ * Escape, the focus trap and the scroll lock come from `Overlay`, so they are not
+ * reimplemented here.
+ */
+export function MobileMenu({ openLabel, closeLabel, items }: MobileMenuProps) {
+  const [open, setOpen] = useState(false)
+
+  return (
+    <>
+      <Button variant="quiet" onClick={() => setOpen(true)} className="lg:hidden">
+        {openLabel}
+      </Button>
+
+      <Overlay open={open} onClose={() => setOpen(false)} label={openLabel}>
+        <div className="flex h-full flex-col">
+          <Button variant="quiet" onClick={() => setOpen(false)} className="self-end">
+            {closeLabel}
+          </Button>
+
+          <nav aria-label={openLabel} className="mt-8">
+            <ul className="flex flex-col gap-4">
+              {items.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="font-display text-display-card text-content"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
+      </Overlay>
+    </>
+  )
+}

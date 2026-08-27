@@ -1,0 +1,205 @@
+/**
+ * Design tokens — the single source of truth for the site's visual language.
+ *
+ * Everything here becomes a Tailwind utility (`bg-surface`, `text-display-hero`,
+ * `py-section`, `ease-out-expo`, ...). Components must not hardcode hex values,
+ * pixel type sizes or bezier curves; if a value is missing, add a token here.
+ *
+ * +--------------------------------------------------------------------------+
+ * | TODO(brand): EVERY VALUE BELOW IS A NEUTRAL PLACEHOLDER.                 |
+ * |                                                                          |
+ * | The roles, the scale and the number of steps are the system and should    |
+ * | survive; the values are a greyscale stand-in so the skeleton renders and  |
+ * | passes contrast. Fill them in stage 2 of .agents/11-bootstrap.md, from    |
+ * | the branding document, then record the result in an ADR.                 |
+ * |                                                                          |
+ * | Do NOT build sections against these values and do not show them to a      |
+ * | client as a design proposal.                                             |
+ * +--------------------------------------------------------------------------+
+ *
+ * Reference: .agents/02-design-system.md
+ */
+
+@theme {
+  /* ---------------------------------------------------------------------------
+   * Surfaces. Depth comes from the small steps between canvas / surface /
+   * raised, never from large shadows. TODO(brand)
+   * ------------------------------------------------------------------------- */
+  --color-canvas: #f4f4f3;
+  --color-canvas-subtle: #eaeae8;
+  --color-canvas-deep: #e1e1de;
+  --color-surface: #fafafa;
+  --color-surface-raised: #ffffff;
+
+  /* The tonal interlude: one or two sections, plus the footer. Never the whole
+     site unless the brand is genuinely dark. TODO(brand) */
+  --color-canvas-invert: #17181a;
+
+  /* Hairlines. A border beats a shadow almost everywhere. TODO(brand) */
+  --color-line: #cfcfcb;
+  --color-line-strong: #b0b0ab;
+  --color-line-invert: #34363a;
+  --color-line-invert-strong: #4b4e53;
+
+  /* ---------------------------------------------------------------------------
+   * Text hierarchy — four steps, not two. Every step used for *reading* has to
+   * clear AA (4.5:1) on canvas, canvas-subtle and surface alike; verified live
+   * on /system, which computes every ratio from these tokens. TODO(brand)
+   * ------------------------------------------------------------------------- */
+  --color-content: #17181a;
+  /* Body copy. The default for anything meant to be read. */
+  --color-content-secondary: #3d3f42;
+  /* Metadata, captions, mono eyebrow labels. */
+  --color-content-tertiary: #5a5d61;
+  /* Decoration only — never for prose. Deliberately below AA. */
+  --color-content-ghost: #8b8e92;
+  /* Resting state of text lit by scroll. Not a colour to read. */
+  --color-content-dim: #b6b8ba;
+
+  --color-content-invert: #f4f4f3;
+  --color-content-invert-secondary: rgba(244, 244, 243, 0.72);
+  --color-content-invert-tertiary: rgba(244, 244, 243, 0.5);
+
+  /* ---------------------------------------------------------------------------
+   * Accent. Used like a signal, not like decoration: at most one strong accent
+   * element per view (plus the navbar CTA). TODO(brand)
+   * ------------------------------------------------------------------------- */
+  --color-accent: #2f3336;
+  --color-accent-hover: #1f2224;
+  /* Text placed *on* the accent. Must clear AA against it. */
+  --color-accent-contrast: #fafafa;
+  /* Very quiet highlight behind a single piece of information. */
+  --color-accent-subtle: #e3e4e5;
+
+  /* Functional, deliberately outside the brand palette: a form error must not
+     read as a call to action. TODO(brand) */
+  --color-danger: #b3261e;
+
+  /* ---------------------------------------------------------------------------
+   * Display typography — five distinct steps. When every large heading is the
+   * same size, none of them carries weight. TODO(brand)
+   * ------------------------------------------------------------------------- */
+
+  /* One per page, at most. Capped against viewport height as well as width. */
+  --text-display-statement: clamp(3rem, min(7vw, 9vh), 6.75rem);
+  --text-display-statement--line-height: 0.9;
+  --text-display-statement--letter-spacing: -0.05em;
+  --text-display-statement--font-weight: 700;
+
+  /* Hero H1. The height cap matters: two or three lines plus a CTA row have to
+     fit on a laptop window. */
+  --text-display-hero: clamp(2.625rem, min(5.4vw, 10.5vh), 5rem);
+  --text-display-hero--line-height: 0.96;
+  --text-display-hero--letter-spacing: -0.04em;
+  --text-display-hero--font-weight: 700;
+
+  /* Section headings. */
+  --text-display-section: clamp(2.125rem, 4vw, 3.75rem);
+  --text-display-section--line-height: 1;
+  --text-display-section--letter-spacing: -0.035em;
+  --text-display-section--font-weight: 700;
+
+  /* Row titles, subpage cards. */
+  --text-display-project: clamp(1.5rem, 2.6vw, 2.125rem);
+  --text-display-project--line-height: 1.1;
+  --text-display-project--letter-spacing: -0.025em;
+  --text-display-project--font-weight: 600;
+
+  /* Card titles, form legends. */
+  --text-display-card: clamp(1.25rem, 1.9vw, 1.625rem);
+  --text-display-card--line-height: 1.2;
+  --text-display-card--letter-spacing: -0.02em;
+  --text-display-card--font-weight: 600;
+
+  /* Big numbers in a stats row. */
+  --text-numeric: clamp(2.5rem, 6vw, 5rem);
+  --text-numeric--line-height: 0.95;
+  --text-numeric--letter-spacing: -0.04em;
+  --text-numeric--font-weight: 700;
+
+  /* Pulled quote from a review. Modest on purpose — a real sentence from a real
+     customer, not a giant marketing pull-quote in a card. */
+  --text-quote: clamp(1.375rem, 2.6vw, 2rem);
+  --text-quote--line-height: 1.3;
+  --text-quote--letter-spacing: -0.02em;
+  --text-quote--font-weight: 500;
+
+  /* ---------------------------------------------------------------------------
+   * Body — nothing meant to be read drops below 15px.
+   * ------------------------------------------------------------------------- */
+  --text-body-lg: clamp(1.125rem, 1.2vw, 1.375rem);
+  --text-body-lg--line-height: 1.5;
+  --text-body-lg--letter-spacing: -0.01em;
+
+  --text-body: clamp(1rem, 0.6vw, 1.125rem);
+  --text-body--line-height: 1.6;
+
+  --text-body-sm: 0.9375rem;
+  --text-body-sm--line-height: 1.55;
+
+  /* ---------------------------------------------------------------------------
+   * Utility type — labels, numbering, technical metadata. Never for prose.
+   * ------------------------------------------------------------------------- */
+  --text-label: 0.75rem;
+  --text-label--line-height: 1.4;
+  --text-label--letter-spacing: 0.08em;
+  --text-label--font-weight: 500;
+
+  --text-meta: 0.6875rem;
+  --text-meta--line-height: 1.4;
+  --text-meta--letter-spacing: 0.06em;
+  --text-meta--font-weight: 500;
+
+  --text-button: 0.875rem;
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0.01em;
+  --text-button--font-weight: 600;
+
+  /* ---------------------------------------------------------------------------
+   * Layout — wide shell, varied vertical rhythm, narrow measure for prose.
+   * ------------------------------------------------------------------------- */
+  --container-shell: 80rem;
+  --container-wide: 90rem;
+  --container-measure: 38rem;
+
+  --breakpoint-3xl: 100rem;
+
+  /* Five steps, deliberately interleaved across the page. Rhythm matters more
+     than using one consistent value everywhere. */
+  --spacing-section-xl: clamp(5.5rem, 11vw, 10rem);
+  --spacing-section-lg: clamp(5rem, 10vw, 9.5rem);
+  --spacing-section: clamp(4.5rem, 9vw, 9rem);
+  --spacing-section-sm: clamp(4rem, 7.5vw, 7.5rem);
+  --spacing-section-tight: clamp(3rem, 5.5vw, 5.5rem);
+
+  --spacing-gutter: clamp(1.25rem, 3.5vw, 4rem);
+  --spacing-grid: clamp(1rem, 1.6vw, 1.5rem);
+
+  /* ---------------------------------------------------------------------------
+   * Radii — one system, not a radius per component. TODO(brand)
+   * ------------------------------------------------------------------------- */
+  --radius-control: 0.25rem;
+  --radius-panel: 0.5rem;
+  --radius-image: 0.625rem;
+
+  /* ---------------------------------------------------------------------------
+   * Easing — decisive start, soft settle. Symmetric ease-in-out is absent on
+   * purpose. Mirrored in src/lib/motion/tokens.ts; tokens.test.ts fails if the
+   * two drift apart.
+   * ------------------------------------------------------------------------- */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/**
+ * Font families resolve through --font-brand-* (declared in base.css), which point
+ * at the next/font variables set up in src/app/[locale]/layout.tsx. One indirection,
+ * so swapping a typeface touches two files and no components.
+ */
+@theme inline {
+  --font-display: var(--font-brand-display);
+  --font-sans: var(--font-brand-sans);
+  --font-mono: var(--font-brand-mono);
+}

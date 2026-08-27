@@ -1,0 +1,91 @@
+# Website Template — strony wizytówki (Next.js 16)
+
+Startowe repozytorium do budowania **stron wizytówek małych i średnich firm** (landing lub
+landing + podstrony), z gotowym systemem instrukcji dla agenta AI.
+
+Templatka nie zawiera żadnej marki, żadnej stylistyki i żadnej treści. Zawiera:
+
+- **system instrukcji AI** (`.agents/`) — kontrakt: architektura, praktyki kodowania, system
+  animacji, testy, dostępność, SEO, definicja ukończenia zadania,
+- **strukturę katalogów** i działający szkielet techniczny (i18n, SEO, formularz, primitives,
+  strona `/system`),
+- **zasady repo** — bramka jakości `pnpm check`, CI, konwencje commitów, ADR-y,
+- **formularze wejściowe** (`.agents/intake/`) do wypełnienia przez klienta: branding,
+  wireframe, treść i fakty o firmie.
+
+Wartości wizualne w `src/styles/theme.css` są **neutralnymi placeholderami** (skala szarości)
+oznaczonymi `TODO(brand)`. Wypełnia je pierwszy etap projektu, na podstawie dostarczonego
+dokumentu brandingowego.
+
+## Jak zacząć nowy projekt
+
+```bash
+# 1. Skopiuj templatkę do nowego katalogu (bez .git)
+cp -r website-template/. moj-nowy-projekt   # PowerShell: Copy-Item -Recurse
+cd moj-nowy-projekt
+rm -rf .git && git init
+
+# 2. Zainstaluj zależności
+pnpm install
+
+# 3. Środowisko
+cp .env.example .env.local
+
+# 4. Sprawdź, że szkielet jest zielony
+pnpm check
+pnpm dev        # → http://localhost:3000  (przekierowuje na /pl)
+```
+
+Potem **oddaj sterowanie agentowi**: otwórz repo w Claude Code i poproś o wykonanie procedury
+z [`.agents/11-bootstrap.md`](.agents/11-bootstrap.md). Do tego potrzebne są trzy dokumenty
+wejściowe — szablony leżą w [`.agents/intake/`](.agents/intake/README.md):
+
+| Dokument                | Co zawiera                                      |
+| ----------------------- | ----------------------------------------------- |
+| `01-branding-input.md`  | logo, kolory, typografia, ton, fotografia       |
+| `02-wireframe-input.md` | lista sekcji, kolejność, podstrony, CTA         |
+| `03-business-facts.md`  | NAP, godziny, ceny, usługi, opinie, dane prawne |
+
+Agent na ich podstawie wypełnia brief, strategię marki, kierunek wizualny i tokeny, dopisuje ADR
+z zatwierdzoną warstwą wizualną, a potem specyfikuje i implementuje sekcje.
+
+## Stack
+
+Next.js 16 (App Router) · React 19 · TypeScript (strict+) · Tailwind CSS 4 · Motion · GSAP ·
+Zod · Vitest + Testing Library. Scroll natywny, bez smooth-scrolla.
+
+Stack jest zamknięty — nowa zależność wymaga ADR-a
+([`.agents/decisions/`](.agents/decisions/README.md)).
+
+## Co jest w środku
+
+```
+.agents/            system instrukcji AI: kontrakt projektu, checklisty, ADR-y, specyfikacje
+.agents/intake/     szablony dokumentów wejściowych od klienta
+.claude/            uprawnienia narzędziowe dla Claude Code
+.github/workflows/  CI: pnpm check + pnpm build
+scripts/            jednorazowe przygotowanie zdjęć (sharp) + generator blur placeholderów
+src/app/            routing pod [locale], robots, sitemap, manifest, /system
+src/components/     layout, sections, ui (primitives), motion, form
+src/data/           liczby, slugi, trasy, fakty o firmie — bez tekstów
+src/i18n/           locale config, słowniki, dostęp serwerowy
+src/lib/            motion (tokeny, warianty, lazy GSAP), seo, utils, validation, styles
+src/server/         Server Action formularza i warstwa dostarczania
+src/styles/         globals, theme (tokeny), base, utilities
+```
+
+## Bramka jakości
+
+```bash
+pnpm check   # format:check → lint → typecheck → test
+pnpm build   # wymaga NEXT_PUBLIC_SITE_URL w produkcji
+```
+
+Zadanie nie jest skończone, dopóki `pnpm check` nie przechodzi — pełna definicja ukończenia
+w [`.agents/07-quality-and-workflow.md`](.agents/07-quality-and-workflow.md).
+
+## Utrzymanie templatki
+
+Zmianę, która dotyczy **każdego** projektu wizytówkowego (reguła architektury, nowa reguła
+lintu, poprawka w primitives), wprowadzasz tutaj, a nie w kopii. Zmianę specyficzną dla
+klienta — nigdy tutaj.
