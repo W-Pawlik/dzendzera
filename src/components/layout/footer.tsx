@@ -38,7 +38,7 @@ export async function Footer() {
               {NAV_ITEM_KEYS.map((key) => (
                 <li key={key}>
                   <Link
-                    href={withLocale(ROUTES.home, locale)}
+                    href={`${withLocale(ROUTES.home, locale)}#${key}`}
                     className="text-body text-content-secondary transition-colors duration-[var(--duration-fast)] hover:text-content"
                   >
                     {dict.nav.items[key]}

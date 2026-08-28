@@ -4,9 +4,10 @@ import { Reveal } from '@/components/motion/reveal'
 import { Button, CtaArrow } from '@/components/ui/button'
 import { Container } from '@/components/ui/container'
 import { Headline } from '@/components/ui/headline'
+import { LineIcon } from '@/components/ui/line-icon'
 import { Section } from '@/components/ui/section'
 import { SectionLabel } from '@/components/ui/section-label'
-import { DURATION, EASE, STAGGER } from '@/lib/motion/tokens'
+import { DURATION, EASE, STAGGER, TRANSITION_PARALLAX } from '@/lib/motion/tokens'
 import { colorToken, readColorTokens } from '@/lib/styles/color-tokens'
 import { cn } from '@/lib/utils/cn'
 import { contrastLevel, contrastRatio } from '@/lib/utils/contrast'
@@ -25,12 +26,19 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const SURFACES = ['canvas', 'canvas-subtle', 'canvas-deep', 'surface', 'surface-raised'] as const
+const SURFACES = [
+  'canvas',
+  'canvas-subtle',
+  'canvas-deep',
+  'surface',
+  'surface-raised',
+  'canvas-invert',
+] as const
 const TEXT_STEPS = [
   { token: 'content', use: 'headings, critical copy' },
-  { token: 'content-secondary', use: 'body copy — the default for prose' },
+  { token: 'content-secondary', use: 'body copy - the default for prose' },
   { token: 'content-tertiary', use: 'metadata, labels, captions' },
-  { token: 'content-ghost', use: 'decoration only — below AA on purpose' },
+  { token: 'content-ghost', use: 'decoration only - below AA on purpose' },
   { token: 'content-dim', use: 'resting state of animated text' },
 ] as const
 
@@ -43,8 +51,8 @@ const CONTRAST_PAIRS = [
   { fg: 'content-secondary', bg: 'canvas', note: 'body copy' },
   { fg: 'content-secondary', bg: 'canvas-subtle', note: 'body copy on the second surface' },
   { fg: 'content-tertiary', bg: 'canvas', note: 'labels and metadata' },
-  { fg: 'content-ghost', bg: 'canvas', note: 'decorative only — AA not required' },
-  { fg: 'accent', bg: 'canvas', note: 'UI element — 3:1 is enough' },
+  { fg: 'content-ghost', bg: 'canvas', note: 'decorative only - AA not required' },
+  { fg: 'accent', bg: 'canvas', note: 'UI element - 3:1 is enough' },
   { fg: 'accent-contrast', bg: 'accent', note: 'text on the accent' },
   { fg: 'content-invert', bg: 'canvas-invert', note: 'the tonal interlude' },
   { fg: 'danger', bg: 'canvas', note: 'validation messages' },
@@ -61,6 +69,7 @@ const TYPE_STEPS = [
   { token: 'display-section', className: 'text-display-section' },
   { token: 'display-project', className: 'text-display-project' },
   { token: 'display-card', className: 'text-display-card' },
+  { token: 'section-label', className: 'text-section-label' },
   { token: 'numeric', className: 'text-numeric' },
   { token: 'quote', className: 'text-quote' },
   { token: 'body-lg', className: 'text-body-lg' },
@@ -76,6 +85,41 @@ const SPACING_STEPS = [
   'section-tight',
 ] as const
 
+const HERO_TOKENS = [
+  '--hero-stage-height',
+  '--hero-dominant-width',
+  '--hero-dominant-height',
+  '--hero-secondary-width',
+  '--hero-secondary-height',
+  '--hero-third-width',
+  '--hero-third-height',
+] as const
+
+const ZOOM_PARALLAX_TOKENS = [
+  '--zoom-parallax-stage-height',
+  '--zoom-parallax-image-width',
+  '--zoom-parallax-image-height',
+  '--zoom-parallax-detail-width',
+  '--zoom-parallax-detail-height',
+  '--zoom-parallax-tall-width',
+  '--zoom-parallax-tall-height',
+  '--zoom-parallax-wide-width',
+  '--zoom-parallax-small-width',
+  '--zoom-parallax-small-height',
+  '--zoom-parallax-offset-1-x',
+  '--zoom-parallax-offset-1-y',
+  '--zoom-parallax-offset-2-x',
+  '--zoom-parallax-offset-2-y',
+  '--zoom-parallax-offset-3-x',
+  '--zoom-parallax-offset-3-y',
+  '--zoom-parallax-offset-4-x',
+  '--zoom-parallax-offset-4-y',
+  '--zoom-parallax-offset-5-x',
+  '--zoom-parallax-offset-5-y',
+  '--zoom-parallax-offset-6-x',
+  '--zoom-parallax-offset-6-y',
+] as const
+
 export default function SystemPage() {
   const tokens = readColorTokens()
 
@@ -83,12 +127,40 @@ export default function SystemPage() {
     <>
       <Section spacing="small">
         <Container>
-          <SectionLabel index={0}>Design system</SectionLabel>
+          <SectionLabel>Design system</SectionLabel>
           <Headline as="h1" lines={['Tokens, primitives', 'and computed contrast.']} />
           <p className="mt-6 max-w-measure text-body text-content-secondary">
             Every value on this page is read from <code>src/styles/theme.css</code>. A token that is
             not here is not finished.
           </p>
+        </Container>
+      </Section>
+
+      <Section spacing="tight">
+        <Container>
+          <h2 className="font-mono text-label text-content-tertiary uppercase">
+            Zoom parallax geometry
+          </h2>
+          <ul className="mt-6 grid gap-3 text-body-sm text-content-secondary md:grid-cols-2">
+            {ZOOM_PARALLAX_TOKENS.map((token) => (
+              <li key={token} className="border-b border-line pb-3 font-mono">
+                {token}
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </Section>
+
+      <Section spacing="tight">
+        <Container>
+          <h2 className="font-mono text-label text-content-tertiary uppercase">Hero geometry</h2>
+          <ul className="mt-6 grid gap-3 text-body-sm text-content-secondary md:grid-cols-2">
+            {HERO_TOKENS.map((token) => (
+              <li key={token} className="border-b border-line pb-3 font-mono">
+                {token}
+              </li>
+            ))}
+          </ul>
         </Container>
       </Section>
 
@@ -132,7 +204,7 @@ export default function SystemPage() {
       <Section spacing="tight">
         <Container>
           <h2 className="font-mono text-label text-content-tertiary uppercase">
-            Contrast — computed, not declared
+            Contrast - computed, not declared
           </h2>
           <p className="mt-3 max-w-measure text-body-sm text-content-secondary">
             Ratios are computed from the tokens themselves, so editing a colour changes this table.
@@ -189,7 +261,7 @@ export default function SystemPage() {
             ))}
             <div className="border-b border-line pb-4">
               <p className="font-mono text-meta text-content-tertiary uppercase">label / meta</p>
-              <p className="mt-1 font-mono text-label uppercase">Label — 01 / section</p>
+              <p className="mt-1 font-mono text-label uppercase">Label - section</p>
               <p className="font-mono text-meta text-content-tertiary uppercase">Meta</p>
             </div>
           </div>
@@ -239,6 +311,14 @@ export default function SystemPage() {
             <Button variant="quiet">Quiet</Button>
             <Button disabled>Disabled</Button>
           </div>
+          <div className="mt-8 flex flex-wrap gap-6 font-mono text-meta text-content-secondary uppercase">
+            {(['sport', 'motorsport'] as const).map((name) => (
+              <span key={name} className="flex items-center gap-3">
+                <LineIcon name={name} className="text-accent" />
+                {name}
+              </span>
+            ))}
+          </div>
         </Container>
       </Section>
 
@@ -248,7 +328,7 @@ export default function SystemPage() {
             Inverted tone
           </h2>
           <p className="mt-4 max-w-measure text-body text-content-invert-secondary">
-            The tonal interlude. One or two sections per page, plus the footer — a dark shell for
+            The tonal interlude. One or two sections per page, plus the footer - a dark shell for
             the whole site is a different brand decision.
           </p>
           <div className="mt-6">
@@ -263,12 +343,12 @@ export default function SystemPage() {
           <p className="mt-3 max-w-measure text-body-sm text-content-secondary">
             The JS mirror of the CSS scales. `tokens.test.ts` fails if the two drift apart.
           </p>
-          <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-4">
             <dl className="text-body-sm">
               <dt className="font-mono text-meta text-content-tertiary uppercase">duration</dt>
               {Object.entries(DURATION).map(([token, seconds]) => (
                 <dd key={token} className="font-mono text-meta">
-                  {token} — {seconds}s
+                  {token} - {seconds}s
                 </dd>
               ))}
             </dl>
@@ -284,7 +364,17 @@ export default function SystemPage() {
               <dt className="font-mono text-meta text-content-tertiary uppercase">stagger</dt>
               {Object.entries(STAGGER).map(([token, seconds]) => (
                 <dd key={token} className="font-mono text-meta">
-                  {token} — {seconds}s
+                  {token} - {seconds}s
+                </dd>
+              ))}
+            </dl>
+            <dl className="text-body-sm">
+              <dt className="font-mono text-meta text-content-tertiary uppercase">
+                transition layers
+              </dt>
+              {Object.entries(TRANSITION_PARALLAX).map(([token, range]) => (
+                <dd key={token} className="font-mono text-meta">
+                  {token} - {range.join(' → ')}
                 </dd>
               ))}
             </dl>

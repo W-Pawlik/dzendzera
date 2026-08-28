@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
+import { AnimatePresence, motion } from 'motion/react'
 
 import { useLockBodyScroll } from '@/hooks/use-lock-body-scroll'
+import { useReducedMotion } from '@/hooks/use-reduced-motion'
+import { DURATION, EASE } from '@/lib/motion/tokens'
 import { cn } from '@/lib/utils/cn'
 
 type OverlayProps = {
@@ -30,6 +33,7 @@ const FOCUSABLE =
 export function Overlay({ open, onClose, label, children, className }: OverlayProps) {
   const panelRef = useRef<HTMLDivElement>(null)
   const openerRef = useRef<HTMLElement | null>(null)
+  const reduceMotion = useReducedMotion()
 
   useLockBodyScroll(open)
 
@@ -75,30 +79,48 @@ export function Overlay({ open, onClose, label, children, className }: OverlayPr
     }
   }, [open, onClose])
 
-  if (!open) return null
+  if (typeof document === 'undefined') return null
 
   return createPortal(
-    <div className="fixed inset-0 z-50">
-      {/* Decorative: the same action is available on the close button inside the panel,
-          which is what assistive technology and the keyboard use. */}
-      <div
-        aria-hidden="true"
-        onClick={onClose}
-        className="absolute inset-0 bg-canvas-invert/70 backdrop-blur-sm"
-      />
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={label}
-        className={cn(
-          'absolute inset-x-0 bottom-0 bg-canvas p-gutter md:inset-y-0 md:left-auto md:w-1/2',
-          className,
-        )}
-      >
-        {children}
-      </div>
-    </div>,
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          className="fixed inset-0 z-50"
+          initial={reduceMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+          transition={{ duration: DURATION.base, ease: EASE.outQuart }}
+        >
+          {/* Decorative: the same action is available on the close button inside the panel,
+              which is what assistive technology and the keyboard use. */}
+          <motion.div
+            aria-hidden="true"
+            onClick={onClose}
+            className="absolute inset-0 bg-canvas/80"
+            initial={reduceMotion ? false : { opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={reduceMotion ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: DURATION.base, ease: EASE.outQuart }}
+          />
+          <motion.div
+            ref={panelRef}
+            role="dialog"
+            aria-modal="true"
+            aria-label={label}
+            initial={reduceMotion ? false : { x: '100%' }}
+            animate={{ x: '0%' }}
+            exit={reduceMotion ? { x: '0%' } : { x: '100%' }}
+            transition={{ duration: DURATION.drawer, ease: EASE.outQuint }}
+            className={cn(
+              'absolute inset-0 overflow-y-auto bg-surface p-gutter md:inset-y-0 md:left-auto md:w-1/2',
+              className,
+            )}
+          >
+            {children}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>,
     document.body,
   )
 }

@@ -43,11 +43,11 @@ type SiteConfig = {
 }
 
 export const siteConfig: SiteConfig = {
-  name: 'TODO(brief)',
-  legalName: 'TODO(brief)',
-  fullLegalName: 'TODO(brief)',
-  tagline: 'TODO(brief)',
-  description: 'TODO(brief)',
+  name: 'DŻENDŻERA',
+  legalName: 'Maciej Dżendżera',
+  fullLegalName: 'Maciej Dżendżera',
+  tagline: 'INSTINCT IN MOTION.',
+  description: 'Fotografia sportu, motorsportu i dzikiej natury.',
   foundedYear: 0,
   copyrightYear: 2026,
 

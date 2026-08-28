@@ -20,6 +20,146 @@
   }
 }
 
+/** Desktop signature sequence adapted from the supplied zoom-parallax composition. */
+@utility zoom-parallax-stage {
+  min-height: var(--zoom-parallax-stage-height);
+}
+
+@utility zoom-parallax-sticky {
+  position: sticky;
+  top: var(--navbar-height-scrolled);
+  height: calc(100svh - var(--navbar-height-scrolled));
+  overflow: hidden;
+}
+
+@utility zoom-parallax-frame {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@utility zoom-parallax-image {
+  position: relative;
+  width: var(--zoom-parallax-image-width);
+  height: var(--zoom-parallax-image-height);
+  overflow: hidden;
+}
+
+@utility zoom-parallax-mobile {
+  padding-inline: var(--spacing-gutter);
+  padding-block: var(--spacing-section-tight);
+}
+
+@utility zoom-parallax-mobile-list {
+  display: grid;
+  gap: var(--spacing-grid);
+}
+
+@utility zoom-parallax-mobile-image {
+  position: relative;
+  min-height: var(--zoom-parallax-mobile-min-height);
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+/** Osmo's layer geometry, adapted only to reserve space for the project's navbar. */
+@utility transition-parallax-visuals {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--transition-parallax-visuals-height);
+}
+
+@utility transition-parallax-layers {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+@utility transition-parallax-layer-image {
+  pointer-events: none;
+  position: absolute;
+  top: var(--transition-parallax-layer-top);
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: var(--transition-parallax-layer-height);
+}
+
+@utility transition-parallax-title-layer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  width: 100%;
+  height: var(--transition-parallax-title-height);
+  align-items: center;
+  justify-content: center;
+}
+
+@utility transition-parallax-fade {
+  pointer-events: none;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  width: 100%;
+  height: var(--transition-parallax-fade-height);
+  background: var(--transition-parallax-fade);
+}
+
+.zoom-parallax-frame[data-frame-index='1'] .zoom-parallax-image {
+  width: var(--zoom-parallax-detail-width);
+  height: var(--zoom-parallax-detail-height);
+  top: var(--zoom-parallax-offset-1-y);
+  left: var(--zoom-parallax-offset-1-x);
+}
+
+.zoom-parallax-frame[data-frame-index='2'] .zoom-parallax-image {
+  width: var(--zoom-parallax-tall-width);
+  height: var(--zoom-parallax-tall-height);
+  top: var(--zoom-parallax-offset-2-y);
+  left: var(--zoom-parallax-offset-2-x);
+}
+
+.zoom-parallax-frame[data-frame-index='3'] .zoom-parallax-image {
+  top: var(--zoom-parallax-offset-3-y);
+  left: var(--zoom-parallax-offset-3-x);
+}
+
+.zoom-parallax-frame[data-frame-index='4'] .zoom-parallax-image {
+  width: var(--zoom-parallax-tall-width);
+  top: var(--zoom-parallax-offset-4-y);
+  left: var(--zoom-parallax-offset-4-x);
+}
+
+.zoom-parallax-frame[data-frame-index='5'] .zoom-parallax-image {
+  width: var(--zoom-parallax-wide-width);
+  top: var(--zoom-parallax-offset-5-y);
+  left: var(--zoom-parallax-offset-5-x);
+}
+
+.zoom-parallax-frame[data-frame-index='6'] .zoom-parallax-image {
+  width: var(--zoom-parallax-small-width);
+  height: var(--zoom-parallax-small-height);
+  top: var(--zoom-parallax-offset-6-y);
+  left: var(--zoom-parallax-offset-6-x);
+}
+
+@media (max-width: 63.999rem) {
+  .zoom-parallax-mobile-image[data-frame-index='1'] {
+    width: 82%;
+    margin-left: auto;
+    aspect-ratio: 4 / 5;
+  }
+}
+
 /* Row of text that animates in from behind a mask. The child does the moving. */
 @utility mask-row {
   display: block;
@@ -37,7 +177,7 @@
  */
 @utility reveal-hidden {
   opacity: 0;
-  transform: translateY(28px);
+  transform: translateY(var(--motion-reveal-distance));
 }
 
 @utility reveal-shown {
@@ -47,7 +187,7 @@
 @keyframes reveal-in {
   from {
     opacity: 0;
-    transform: translateY(28px);
+    transform: translateY(var(--motion-reveal-distance));
   }
   to {
     opacity: 1;
@@ -56,32 +196,108 @@
 }
 
 /**
- * Hero entrance. Pure CSS and no JavaScript at all, so the first screen paints with
- * the page instead of waiting for hydration — the hero is the one place where that
- * delay is unmissable. Stagger comes from delay steps, not from a timeline.
+ * Hero entrance. The load sequence is CSS-first, so the first screen paints with the
+ * page instead of waiting for hydration. Scroll exit is a separate Motion island.
+ * Stagger comes from delay steps, not from a timeline.
  *
  * `both` fill mode keeps the from-state before the delay elapses, so nothing flashes.
  */
-@utility hero-in {
-  animation: reveal-in 0.7s var(--ease-out-quint) both;
+/* Hero frames reveal from different edges, so the animation follows each image's visual
+ * direction instead of applying one generic fade to the whole composition. */
+@utility hero-frame-sport {
+  animation: hero-frame-sport-in var(--duration-hero) var(--ease-out-expo) both;
 }
 
-@utility hero-in-mask {
-  animation: mask-in 0.9s var(--ease-out-quint) both;
+@utility hero-frame-motorsport {
+  animation: hero-frame-motorsport-in var(--duration-hero) var(--ease-out-expo) both;
+  animation-delay: 180ms;
 }
 
-@keyframes mask-in {
+@utility hero-frame-wildlife {
+  animation: hero-frame-wildlife-in var(--duration-hero) var(--ease-out-quint) both;
+  animation-delay: 360ms;
+}
+
+@utility hero-image-in {
+  animation: hero-image-scale-in var(--duration-hero) var(--ease-out-quint) both;
+}
+
+@utility hero-type-line {
+  animation: hero-type-line-in var(--duration-hero) var(--ease-out-quint) both;
+}
+
+@utility hero-support-in {
+  animation: hero-support-in var(--duration-slow) var(--ease-out-quart) both;
+  animation-delay: 1400ms;
+}
+
+@keyframes hero-frame-sport-in {
   from {
-    clip-path: inset(0 0 100% 0);
+    clip-path: inset(0 97% 0 0);
   }
   to {
     clip-path: inset(0 0 0 0);
   }
 }
 
+@keyframes hero-frame-motorsport-in {
+  from {
+    clip-path: inset(0 0 0 85%);
+    transform: translateX(2.5rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-frame-wildlife-in {
+  from {
+    clip-path: inset(100% 0 0 0);
+    transform: translateY(1.25rem);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-image-scale-in {
+  from {
+    transform: scale(1.035);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes hero-type-line-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.7em);
+    font-variation-settings: 'wdth' 92;
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    font-variation-settings: 'wdth' 100;
+  }
+}
+
+@keyframes hero-support-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 /** Navbar fade-in. CSS, so the bar does not wait for hydration either. */
 @utility navbar-in {
-  animation: navbar-in 0.48s var(--ease-out-quart) both;
+  animation: navbar-in var(--duration-slow) var(--ease-out-quart) both;
 }
 
 @keyframes navbar-in {
@@ -103,8 +319,12 @@
 @media (prefers-reduced-motion: reduce) {
   .reveal-hidden,
   .reveal-shown,
-  .hero-in,
-  .hero-in-mask,
+  .hero-frame-sport,
+  .hero-frame-motorsport,
+  .hero-frame-wildlife,
+  .hero-image-in,
+  .hero-type-line,
+  .hero-support-in,
   .navbar-in {
     opacity: 1;
     transform: none;

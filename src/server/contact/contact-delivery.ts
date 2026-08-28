@@ -28,7 +28,7 @@ export async function deliverContactRequest(request: ContactRequest): Promise<vo
     // console.warn rather than console.log: the lint rule forbids log, and an
     // unconfigured provider genuinely is a warning.
     console.warn(
-      '[contact] No email provider configured — request logged only, nobody was notified.',
+      '[contact] No email provider configured - request logged only, nobody was notified.',
       redact(request),
     )
     return
@@ -46,7 +46,7 @@ export async function deliverContactRequest(request: ContactRequest): Promise<vo
       // The visitor's address goes in reply-to, never in `from`: sending on someone
       // else's behalf from our domain fails SPF/DKIM and lands in spam.
       ...(request.email && { reply_to: request.email }),
-      subject: `${siteConfig.name}: ${request.topic} — ${request.name}`,
+      subject: `${siteConfig.name}: ${request.topic} - ${request.name}`,
       text: asPlainText(request),
     }),
   })
@@ -77,8 +77,11 @@ function asPlainText(request: ContactRequest): string {
     `Temat: ${request.topic}`,
     '',
     `Imię i nazwisko: ${request.name}`,
-    `Telefon: ${request.phone}`,
-    `E-mail: ${request.email ?? '—'}`,
+    `Telefon: ${request.phone ?? '-'}`,
+    `E-mail: ${request.email ?? '-'}`,
+    `Data: ${request.date ?? '-'}`,
+    `Lokalizacja: ${request.location ?? '-'}`,
+    `Wykorzystanie: ${request.usage ?? '-'}`,
     '',
     request.message,
   ].join('\n')

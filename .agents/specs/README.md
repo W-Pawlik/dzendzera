@@ -8,7 +8,8 @@ Bez niej nie zaczynamy implementacji — patrz [../07-quality-and-workflow.md](.
 
 Plan etapów: [00-implementation-plan.md](00-implementation-plan.md).
 
-W świeżej templatce nie ma tu żadnej specyfikacji — bo nie ma jeszcze briefu ani wireframe'u.
+Homepage ma zaakceptowaną specyfikację w [page-home.md](page-home.md); kolejne podstrony
+powstają dopiero po potwierdzeniu ich zakresu i danych.
 
 ## Szablon
 

@@ -7,17 +7,25 @@ jest skończone**.
 Jeżeli kod i te dokumenty się rozjeżdżają, to jest błąd — napraw jedno albo drugie w tym samym
 zadaniu.
 
-## Stan: świeża templatka
+## Stan: branding i design system przeniesione, projekt przed wireframe’em i danymi firmy
 
-Repozytorium ma tooling, bramkę jakości, i18n, SEO, formularz, routing i primitives.
-**Nie ma marki, treści ani sekcji** — i nie zgaduj ich.
+Repozytorium ma tooling, bramkę jakości, i18n, SEO, formularz, routing i primitives. Branding
+DŻENDŻERA został dostarczony i przeniesiony do dokumentacji projektu: strategia jest w
+[`10-brand-strategy.md`](10-brand-strategy.md), kierunek wizualny w
+[`01-brand-and-design.md`](01-brand-and-design.md), a wejście źródłowe w
+[`intake/01-branding-input.md`](intake/01-branding-input.md).
+
+Nie ma jeszcze zatwierdzonego wireframe’u ani prawdziwych danych operacyjnych firmy. Tokeny
+wizualne są ustalone na podstawie `design-system.md`; nadal nie wolno zgadywać danych firmy ani
+implementować sekcji bez specyfikacji.
 
 Zanim cokolwiek zaimplementujesz, przejdź procedurę z [11-bootstrap.md](11-bootstrap.md):
 ona zamienia dostarczone dokumenty wejściowe (branding, wireframe, fakty o firmie) na wypełniony
 brief, strategię marki, kierunek wizualny i tokeny.
 
-Dokumenty oznaczone niżej jako **TEMPLATKA** są do wypełnienia w tej procedurze i dopóki są
-puste, wolno pisać wyłącznie kod infrastrukturalny — nie sekcje strony.
+Dokumenty oznaczone niżej jako **TEMPLATKA** są do wypełnienia w tej procedurze. W tym projekcie
+strategia marki, kierunek wykonawczy i tokeny są już wypełnione; brief pozostaje częściowy.
+Dopóki nie ma wireframe’u i specyfikacji, wolno pisać wyłącznie kod infrastrukturalny — nie sekcje strony.
 
 ## Zasada nadrzędna
 
@@ -37,9 +45,9 @@ utrudniać kontaktu.
 | Plik                                                                       | Kiedy jest obowiązkowy                                                        |
 | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
 | [11-bootstrap.md](11-bootstrap.md)                                         | Start projektu z templatki. Raz, na początku.                                 |
-| [00-project-brief.md](00-project-brief.md) **TEMPLATKA**                   | Zawsze. Firma, oferta, cel strony, lista sekcji i podstron.                   |
-| [10-brand-strategy.md](10-brand-strategy.md) **TEMPLATKA**                 | Zawsze. Kim jest marka, komu sprzedaje, jakim tonem, jakimi hasłami.          |
-| [01-brand-and-design.md](01-brand-and-design.md) **TEMPLATKA**             | Każda praca wizualna: layout, typografia, kolor, fotografia.                  |
+| [00-project-brief.md](00-project-brief.md) **CZĘŚCIOWO**                   | Zawsze. Firma, oferta, cel strony, lista sekcji i podstron.                   |
+| [10-brand-strategy.md](10-brand-strategy.md)                               | Zawsze. Kim jest marka, komu sprzedaje, jakim tonem, jakimi hasłami.          |
+| [01-brand-and-design.md](01-brand-and-design.md) **CZĘŚCIOWO**             | Każda praca wizualna: layout, typografia, kolor, fotografia.                  |
 | [02-design-system.md](02-design-system.md)                                 | Każda linia CSS/Tailwind. Tokeny, primitives, zakazy.                         |
 | [03-architecture.md](03-architecture.md)                                   | Każdy nowy plik. Struktura katalogów, granica serwer/klient, przepływ danych. |
 | [04-coding-standards.md](04-coding-standards.md)                           | Każda linia TypeScriptu.                                                      |
@@ -59,6 +67,19 @@ Dodatkowo:
   dopisujesz ADR, nie edytujesz starego.
 - [specs/](specs/README.md) — specyfikacje pojedynczych sekcji i podstron, tworzone przed
   implementacją.
+
+### Kontekst marki DŻENDŻERA
+
+- Główna idea: **INSTINCT IN MOTION.**
+- Deskryptor: **SPORT • MOTORSPORT • WILDLIFE**.
+- Poziom: **premium specialist / upper-middle professional**.
+- Główna konwersja: **Sprawdź dostępność / Zapytaj o termin**.
+- Zasada: fotografia jest bohaterem; branding ma ją kadrować, nie konkurować z nią.
+- Zakazane przesunięcie: black & gold luxury, wedding-style serif, agresywny racing, sygnet aparatu
+  jako główny znak, generyczne karty i sztuczny social proof.
+
+Pełne zasady i bank haseł są wyłącznie w [`10-brand-strategy.md`](10-brand-strategy.md). Nie
+twórz nowego sloganu w komponencie ani słowniku.
 
 ## Reguły pracy agenta
 

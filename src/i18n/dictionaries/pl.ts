@@ -1,28 +1,9 @@
-/**
- * Main-language copy. This file **defines the dictionary shape** — every other locale is
- * typed against it, so a key added here and forgotten elsewhere is a compile error.
- *
- * TODO(brief): every string below is a placeholder that names its own role. Replace them
- * with copy from the brief and the approved phrase bank
- * (.agents/10-brand-strategy.md#bank-haseł). Nothing here may be invented — see
- * .agents/09-content-and-copy.md.
- *
- * Rules that survive the rewrite:
- * - no user-visible text lives in a component,
- * - headlines are arrays: one entry per visual line, because the line break is a design
- *   decision,
- * - validation messages say what to do, not that something is invalid.
- *
- * No `as const` here, deliberately: literal types would turn every string in every other
- * dictionary into a type error for not being the Polish one.
- */
 export const pl = {
   meta: {
-    title: 'TODO(brief): Nazwa firmy — czym się zajmuje',
+    title: 'Maciej Dżendżera - Fotograf sportu, motorsportu i dzikiej natury',
     description:
-      'TODO(brief): jedno zdanie o tym, co firma robi, dla kogo i gdzie. 150–160 znaków.',
+      'Fotografia sportu, motorsportu i dzikiej natury. Obrazy budowane wokół momentu, ruchu i historii całego wydarzenia.',
   },
-
   common: {
     skipToContent: 'Przejdź do treści',
     from: 'od',
@@ -32,82 +13,285 @@ export const pl = {
     openingHours: 'Godziny otwarcia',
     languageSwitcher: 'Zmień język',
   },
-
   nav: {
     openMenu: 'Otwórz menu',
     closeMenu: 'Zamknij menu',
-    /** TODO(brief): klucze muszą odpowiadać trasom w src/data/routes.ts. */
     items: {
-      offer: 'TODO(brief): Oferta',
-      about: 'TODO(brief): O nas',
+      performance: 'Performance',
+      wildlife: 'Wildlife',
+      stories: 'Historie',
+      about: 'O mnie',
+      offer: 'Oferta',
       contact: 'Kontakt',
     },
-    cta: 'TODO(brand): CTA z banku haseł',
+    cta: 'Sprawdź dostępność',
   },
-
-  footer: {
-    navTitle: 'Strona',
-    contactTitle: 'Kontakt',
-    rights: 'Wszelkie prawa zastrzeżone.',
-  },
-
-  /** Zawartość strony startowej istnieje tylko do momentu pierwszej prawdziwej sekcji. */
+  footer: { navTitle: 'Strona', contactTitle: 'Kontakt', rights: 'Wszelkie prawa zastrzeżone.' },
   home: {
-    label: 'Szkielet',
-    headline: ['Templatka jest gotowa.', 'Treści jeszcze nie ma.'],
-    body: 'Wypełnij brief i kierunek wizualny, a potem specyfikuj sekcje po kolei. Procedura: .agents/11-bootstrap.md.',
-    cta: 'Zobacz design system',
+    hero: {
+      headline: ['INSTINCT', 'IN MOTION.'],
+      lead: 'Fotografia momentów, które nie czekają na powtórkę.',
+      primaryCta: 'Sprawdź dostępność',
+      secondaryCta: 'Zobacz wybrane historie',
+    },
+    images: {
+      heroSportAlt: 'Zawodnik podczas meczu piłkarskiego',
+      heroMotorsportAlt: 'Zawodnik w dynamicznej akcji',
+      heroWildlifeAlt: 'Dzika natura uchwycona o świcie',
+      performanceWideAlt: 'Piłkarz podczas meczu',
+      performanceActionAlt: 'Zawodnik piłki nożnej w ruchu',
+      performanceDetailAlt: 'Detal sportowej rywalizacji',
+      performanceCrowdAlt: 'Kadr z meczu piłkarskiego',
+      motorsportWideAlt: 'Dynamiczny kadr sportowy',
+      motorsportDetailAlt: 'Detal sportowego ruchu',
+      performanceTeamAlt: 'Zawodnik podczas wydarzenia sportowego',
+      performanceFinishAlt: 'Moment sportowej rywalizacji',
+      performanceKickAlt: 'Zawodnik oddający strzał',
+      performanceDuelAlt: 'Dwóch zawodników w bezpośredniej walce',
+      wildlifeEnvironmentAlt: 'Dzika natura w otwartym krajobrazie',
+      wildlifeParallaxAlt: 'Człowiek stojący tyłem przed ośnieżoną górą pod nocnym niebem',
+      wildlifeDetailAlt: 'Dzikie zwierzę w bliskim kadrze',
+      wildlifeFlightAlt: 'Ptak drapieżny w locie',
+      wildlifeForestAlt: 'Jeleń w zamglonym krajobrazie',
+      wildlifeStillnessAlt: 'Zwierzę w spokojnym świetle',
+      wildlifeSpaceAlt: 'Ptak na tle wieczornego nieba',
+      wildlifePigAlt: 'Dzikie zwierzę na leśnej ścieżce',
+      wildlifePigDetailAlt: 'Zbliżenie dzikiego zwierzęcia',
+      wildlifeDuckAlt: 'Kaczka w locie nad wodą',
+      wildlifeHawkAlt: 'Jastrząb szybujący na tle nieba',
+      aboutAlt: 'Kadr dzikiej natury z pracy terenowej',
+    },
+    fields: {
+      label: 'DWA RYTMY',
+      lead: 'Ten sam odruch. Dwa zupełnie różne rytmy.',
+      performance: {
+        name: 'PERFORMANCE',
+        descriptor: 'SPORT I MOTORSPORT',
+        body: 'Ruch, kontakt, prędkość. Materiał dla zawodników, zespołów, wydarzeń i marek.',
+        cta: 'Zobacz Performance',
+        steps: ['Start i ustawienie', 'Czytanie przestrzeni', 'Moment kontaktu'],
+      },
+      wildlife: {
+        name: 'WILDLIFE',
+        descriptor: 'WILDLIFE I PLENER',
+        body: 'Obserwacja, cierpliwość i światło. Autorskie serie, publikacje redakcyjne i licencje.',
+        cta: 'Zobacz Wildlife',
+        steps: ['Światło i teren', 'Ślad zachowania', 'Moment ciszy'],
+      },
+    },
+    performance: {
+      intro: {
+        label: 'PERFORMANCE',
+        headline: ['CZYTAJ GRĘ.', 'CZUJ PRĘDKOŚĆ.'],
+        lead: 'Dobry kadr zaczyna się chwilę wcześniej, zanim akcja naprawdę się wydarzy.',
+        body: 'Fotografuję mecze, zawody, zawodników, zespoły i motorsport. Nie tylko akcję, ale też wszystko, co buduje historię wydarzenia: przygotowanie, ludzi, detal, emocję i kontekst sponsora.',
+        tags: ['SPORT', 'MOTORSPORT'],
+      },
+      gallery: {
+        label: 'PRZEGLĄD KADRÓW',
+        pause: [
+          'Nie chodzi o jedno zdjęcie.',
+          'Chodzi o materiał, który opowiada całe wydarzenie.',
+        ],
+      },
+      offer: {
+        label: 'OFERTA',
+        headline: ['OD PIERWSZEJ', 'MINUTY DO OSTATNIEGO KADRU.'],
+        lead: 'Zadbam o każdy detal.',
+        rows: [
+          {
+            title: 'REPORTAŻ Z WYDARZENIA',
+            meta: 'Mecze / zawody / turnieje / wydarzenia',
+            body: 'Pełny reportaż z wydarzenia: akcja, emocje, zawodnicy, publiczność, zaplecze, detale i ekspozycja partnerów.',
+            price: 'Zakres i wycena po ustaleniach',
+            cta: 'Poznaj zakres',
+          },
+          {
+            title: 'SESJA ZAWODNIKA / ZESPOŁU',
+            meta: 'Zawodnicy / trenerzy / kluby / zespoły',
+            body: 'Sesje dla zawodników, trenerów, klubów i zespołów. Materiał do mediów społecznościowych, strony, komunikacji sponsora i budowania marki osobistej.',
+            price: 'Zakres i wycena po ustaleniach',
+            cta: 'Poznaj zakres',
+          },
+          {
+            title: 'REPORTAŻ MOTORSPORTOWY',
+            meta: 'Tor / padok / aleja serwisowa / zespół',
+            body: 'Tor, padok, aleja serwisowa, kierowca, zespół, samochód, sponsorzy i rytm całego dnia.',
+            price: 'Wycena według zakresu / dnia',
+            cta: 'Poznaj zakres',
+          },
+          {
+            title: 'DZIEŃ ZDJĘCIOWY DLA KIEROWCY / ZESPOŁU',
+            meta: 'Dedykowana sesja zdjęciowa',
+            body: 'Dedykowana sesja zdjęciowa dla kierowcy, zespołu lub sponsora.',
+            price: 'Wycena indywidualna',
+            cta: 'Poznaj zakres',
+          },
+        ],
+        footnote: 'Zakresy cenowe zostaną uzupełnione po potwierdzeniu z fotografem.',
+        drawerLabel: 'Szczegóły oferty',
+        drawerClose: 'Zamknij szczegóły',
+      },
+      story: {
+        title: 'Jedno wydarzenie. Jeden rytm.',
+        lead: 'Nie tylko najważniejsza akcja, ale wszystko, co wydarzyło się pomiędzy.',
+        cta: 'Zobacz całą historię',
+      },
+    },
+    transition: { statement: ['Po ruchu przychodzi cisza.', 'Ten sam instynkt zostaje.'] },
+    wildlife: {
+      intro: {
+        label: 'WILDLIFE',
+        headline: ['CZEKAJ.', 'OBSERWUJ.', 'REAGUJ.'],
+        lead: 'Czasem najlepsze zdjęcie wymaga setnej sekundy. Czasem kilku godzin bez jednego ruchu.',
+        body: 'Wildlife jest drugim rytmem tej samej pracy: obserwacją, przewidywaniem zachowania i czekaniem na moment, którego nie da się wyreżyserować.',
+      },
+      gallery: {
+        label: 'NOTATKI Z TERENU',
+        captions: [
+          'ŚRODOWISKO',
+          'DETAL',
+          'LOT / RUCH',
+          'PARA',
+          'SPOKÓJ',
+          'PRZESTRZEŃ',
+          'BLISKOŚĆ',
+          'SPOJRZENIE',
+          'PRZELOT',
+          'ŚWIT',
+        ],
+      },
+      offer: {
+        label: 'WSPÓŁPRACA',
+        headline: ['KADRY Z TERENU.', 'GOTOWE DO PRAWDZIWEGO UŻYCIA.'],
+        rows: [
+          {
+            title: 'LICENCJONOWANIE',
+            body: 'Licencjonowanie wybranych fotografii do publikacji, kampanii, stron, materiałów redakcyjnych i komunikacji marek.',
+            cta: 'Zapytaj o licencję',
+          },
+          {
+            title: 'ZLECENIA REDAKCYJNE / PLENEROWE',
+            body: 'Realizacje terenowe dla mediów, marek plenerowych, producentów sprzętu i projektów związanych z naturą.',
+            cta: 'Opowiedz o projekcie',
+          },
+        ],
+      },
+    },
+    about: {
+      label: 'MACIEJ DŻENDŻERA',
+      headline: ['OBSERWUJĘ, ZANIM', 'NACISNĘ SPUST.'],
+      body: 'Najwięcej dzieje się jeszcze przed zdjęciem. Trzeba wiedzieć, gdzie za chwilę znajdzie się zawodnik. Jak zmieni się światło. Kiedy zwierzę przestanie patrzeć w jedną stronę. Która sekunda wydarzenia będzie naprawdę ważna.',
+      secondary:
+        'Właśnie dlatego sport i wildlife są sobie bliższe, niż wyglądają. W obu przypadkach nie wystarczy być na miejscu. Trzeba przewidzieć moment.',
+      cta: 'Zapytaj o współpracę',
+    },
+    stories: {
+      label: 'WYBRANE HISTORIE',
+      headline: ['NIE SIATKA.', 'SEKWENCJA.'],
+      items: [
+        { category: 'SPORT', title: 'Wydarzenie / do uzupełnienia', year: '-' },
+        { category: 'MOTORSPORT', title: 'Sesja / do uzupełnienia', year: '-' },
+        { category: 'WILDLIFE', title: 'Seria / do uzupełnienia', year: '-' },
+        { category: 'WILDLIFE', title: 'Historia / do uzupełnienia', year: '-' },
+      ],
+    },
+    pricing: {
+      label: 'WYCENA',
+      headline: ['ILE NAPRAWDĘ KOSZTUJE', 'REALIZACJA ZDJĘCIOWA?'],
+      lead: 'Cena zależy od czasu, lokalizacji, zakresu materiału i sposobu jego późniejszego wykorzystania. Finalną wycenę przygotowuję po krótkich ustaleniach.',
+      rows: [
+        { title: 'Sport / krótki reportaż', value: 'Wycena po ustaleniach' },
+        { title: 'Sport / pół dnia', value: 'Wycena po ustaleniach' },
+        { title: 'Sport / cały dzień', value: 'Wycena po ustaleniach' },
+        { title: 'Sesja zawodnika / zespołu', value: 'Wycena po ustaleniach' },
+        { title: 'Motorsport', value: 'Według dnia / zakresu' },
+        { title: 'Realizacja komercyjna / sponsor', value: 'Indywidualnie' },
+        { title: 'Licencjonowanie wildlife', value: 'Indywidualnie' },
+      ],
+      footnote: 'Szczegółowe widełki zostaną potwierdzone przed publikacją.',
+    },
+    process: {
+      label: 'PROCES',
+      headline: ['OD USTALEŃ', 'DO PRZEKAZANIA MATERIAŁU.'],
+      steps: [
+        {
+          title: 'USTALENIA',
+          body: 'Data, miejsce, rodzaj wydarzenia i sposób wykorzystania zdjęć.',
+        },
+        {
+          title: 'PLAN',
+          body: 'Ustalam zakres, priorytety, ważne osoby, sponsorów i potrzebne formaty.',
+        },
+        { title: 'ZDJĘCIA', body: 'Reportaż lub sesja w ustalonym zakresie.' },
+        {
+          title: 'PRZEKAZANIE',
+          body: 'Selekcja, obróbka i przekazanie gotowego materiału zgodnie z ustaleniami.',
+        },
+      ],
+    },
+    enquiry: {
+      label: 'ZAPYTANIE',
+      headline: ['CO', 'DALEJ?'],
+      intro:
+        'Podaj kilka konkretów. Odpowiem, czy termin jest dostępny i jaki zakres będzie miał sens.',
+      direct: 'Wolisz napisać bezpośrednio?',
+      directUnavailable: 'Adres e-mail zostanie uzupełniony przed publikacją.',
+    },
   },
-
   notFound: {
     label: '404',
     headline: 'Nie ma takiej strony.',
     body: 'Adres mógł się zmienić albo zawierać literówkę.',
     cta: 'Wróć na stronę główną',
   },
-
   errorPage: {
     label: 'Błąd',
     headline: 'Coś się nie wczytało.',
-    body: 'Spróbuj ponownie. Jeżeli to nie pomoże, zadzwoń — odbierzemy.',
+    body: 'Spróbuj ponownie. Jeżeli to nie pomoże, zadzwoń. Odbiorę.',
     cta: 'Spróbuj ponownie',
   },
-
   contact: {
-    label: 'Kontakt',
-    headline: ['TODO(brief): nagłówek', 'sekcji kontaktu'],
-    intro: 'TODO(brief): jedno zdanie, co się stanie po wysłaniu formularza.',
-    submit: 'TODO(brand): CTA formularza',
+    label: 'ZAPYTANIE',
+    headline: ['CO', 'DALEJ?'],
+    intro:
+      'Podaj kilka konkretów. Odpowiem, czy termin jest dostępny i jaki zakres będzie miał sens.',
+    submit: 'Sprawdź dostępność',
     submitting: 'Wysyłamy...',
     optional: 'opcjonalnie',
     note: 'Bez zobowiązań.',
-    successTitle: 'Dziękujemy.',
-    successBody: 'TODO(brief): kto się odezwie i w jakim czasie.',
+    successTitle: 'Dziękuję.',
+    successBody:
+      'Wiadomość została zapisana. Odpowiedź pojawi się po podłączeniu właściwego kanału kontaktu.',
     errorTitle: 'Nie udało się wysłać.',
-    errorBody: 'Spróbuj ponownie albo zadzwoń — to najszybsza droga.',
-    consent: 'TODO(brief): treść klauzuli zgody na przetwarzanie danych.',
+    errorBody: 'Spróbuj ponownie albo napisz bezpośrednio.',
+    consent: 'Zgadzam się na przetwarzanie danych w celu odpowiedzi na wiadomość.',
     fields: {
-      name: 'Imię i nazwisko',
+      name: 'Imię / firma',
       phone: 'Telefon',
       email: 'E-mail',
-      topic: 'Temat',
-      message: 'W czym możemy pomóc?',
+      topic: 'Rodzaj projektu',
+      date: 'Data lub przedział',
+      location: 'Lokalizacja',
+      message: 'Krótko o projekcie',
+      usage: 'Sposób wykorzystania zdjęć',
     },
-    /** Klucze muszą pokrywać się z CONTACT_TOPICS w src/data/contact.ts. */
     topics: {
-      general: 'TODO(brief): pytanie ogólne',
-      offer: 'TODO(brief): wycena',
-      service: 'TODO(brief): zamówienie usługi',
+      sport: 'Wydarzenie sportowe',
+      athlete: 'Sesja zawodnika / zespołu',
+      motorsport: 'Motorsport',
+      wildlife: 'Wildlife / plener',
+      licensing: 'Licencjonowanie',
+      other: 'Inne',
     },
   },
-
   validation: {
-    name: 'Podaj imię i nazwisko.',
-    phone: 'Podaj numer telefonu (9 cyfr).',
+    name: 'Podaj imię lub nazwę firmy.',
+    phone: 'Podaj poprawny numer telefonu.',
     email: 'Podaj poprawny adres e-mail.',
-    topic: 'Wybierz temat.',
-    message: 'Napisz kilka słów o sprawie.',
-    consent: 'Zgoda jest wymagana, żebyśmy mogli się odezwać.',
+    topic: 'Wybierz rodzaj projektu.',
+    message: 'Napisz kilka słów o projekcie.',
+    consent: 'Zgoda jest wymagana, żebyśmy mogli odpowiedzieć.',
     maxLength: 'Maksymalnie {max} znaków.',
   },
 }

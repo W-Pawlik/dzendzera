@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { formatDecimal, formatOrdinal, formatPrice, formatPriceFrom } from './format'
+import { formatDecimal, formatPrice, formatPriceFrom } from './format'
 
 /** The whole point of these helpers is the invisible characters, so assert on them. */
 const NBSP = ' '
@@ -30,16 +30,6 @@ describe('formatPrice', () => {
 describe('formatPriceFrom', () => {
   it('joins the prefix with a non-breaking space', () => {
     expect(formatPriceFrom(450, 'pl', 'od')).toBe(`od${NBSP}450${NBSP}zł`)
-  })
-})
-
-describe('formatOrdinal', () => {
-  it('pads a single digit to two', () => {
-    expect(formatOrdinal(1)).toBe('01')
-  })
-
-  it('leaves two digits alone', () => {
-    expect(formatOrdinal(12)).toBe('12')
   })
 })
 

@@ -106,24 +106,25 @@ Przydziel budżet w specyfikacji sekcji: dwie, maksymalnie trzy sekcje na stroni
 
 ### Timing
 
-| Rodzaj                                        | Czas           | Token                |
-| --------------------------------------------- | -------------- | -------------------- |
-| Przycisk, hover, focus, zmiana stanu          | 180–220 ms     | `DURATION.fast`      |
-| Drobne stany, wiersz listy                    | 180–250 ms     | `DURATION.fast`      |
-| Drawer, modal, menu                           | 320–450 ms     | `DURATION.base/slow` |
-| Hover obrazu                                  | 300–450 ms     | `DURATION.slow`      |
-| Reveal (bazowy i tekstowy)                    | 550–900 ms     | `DURATION.reveal`    |
-| Odsłonięcie dużego zdjęcia maską              | 900–1100 ms    | `DURATION.reveal`+   |
-| Hero timeline                                 | maks. ~1,5–2 s | `DURATION.hero`      |
-| Przejście między podstronami (jeżeli w ogóle) | 200–300 ms     | `DURATION.fast`      |
+| Rodzaj                                        | Czas                                  | Token                |
+| --------------------------------------------- | ------------------------------------- | -------------------- |
+| Przycisk, hover, focus, zmiana stanu          | 180–220 ms                            | `DURATION.fast`      |
+| Drobne stany, wiersz listy                    | 180–250 ms                            | `DURATION.fast`      |
+| Drawer, modal, menu                           | 320–450 ms                            | `DURATION.base/slow` |
+| Hover obrazu                                  | 300–450 ms                            | `DURATION.slow`      |
+| Reveal (bazowy i tekstowy)                    | 550–900 ms                            | `DURATION.reveal`    |
+| Odsłonięcie dużego zdjęcia maską              | 900–1100 ms                           | `DURATION.hero`      |
+| Hero timeline                                 | maks. 900 ms dla pojedynczego wejścia | `DURATION.hero`      |
+| Przejście między podstronami (jeżeli w ogóle) | 200–300 ms                            | `DURATION.fast`      |
 
 Animacja musi się skończyć, zanim zacznie irytować.
 Użytkownik nie może czekać, aż strona pozwoli mu się skontaktować.
 
-### Jeden moment scrollowy na stronę główną
+### Budżet charakterystycznych sekwencji na stronę główną
 
-Dopuszczamy **maksymalnie jeden** charakterystyczny moment scroll-driven — ma opowiadać markę,
-nie demonstrować bibliotekę. Kandydat wskazuje specyfikacja sekcji, nie improwizacja.
+Dopuszczamy tylko kilka charakterystycznych momentów scroll-driven — mają opowiadać markę, nie
+demonstrować bibliotekę. W tej stronie są to hero, wymiana Performance → Wildlife i contact
+sheet Performance. Kandydat wskazuje specyfikacja sekcji, nie improwizacja.
 
 ### Easing
 
@@ -132,7 +133,7 @@ Dostępne: `outExpo`, `outQuint`, `outQuart`, `inOutQuart`. Więcej niż te czte
 
 ### Stagger
 
-`STAGGER.tight` 0,06 s · `STAGGER.base` 0,09 s · `STAGGER.loose` 0,14 s.
+`STAGGER.tight` 0,04 s · `STAGGER.base` 0,06 s · `STAGGER.loose` 0,09 s.
 
 ## Reduced motion — wymóg, nie dodatek
 
@@ -173,6 +174,9 @@ bez interakcji.
 
 - Animujemy **tylko `transform` i `opacity`**. Nigdy `width`, `height`, `top`, `left`, `margin`,
   `padding`, `box-shadow` w pętli klatek.
+- Wyjątek dla sygnaturowego `ScrollLitText`: kolor słów może zmieniać się wraz z natywnym
+  postępem scrolla, ponieważ ten efekt jest częścią zdefiniowanej choreografii przejścia, a nie
+  ogólnym revealem.
 - Nie uruchamiamy animacji dla elementów poza viewportem.
 - Reveal **nigdy** nie odtwarza się ponownie przy scrollu w górę — powtarzająca się animacja
   czyta się jak błąd. Observer jest rozłączany po pierwszym trafieniu.

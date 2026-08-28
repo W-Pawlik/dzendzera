@@ -10,40 +10,42 @@ Konwencja: `⬜ do zrobienia` · `🟡 w toku` · `✅ gotowe` · `⛔ zablokowa
 Tooling, bramka jakości `pnpm check`, CI, i18n, SEO (metadane, robots, sitemap, manifest),
 formularz z Server Action, primitives UI i motion, strona `/system`, przygotowanie zdjęć.
 
-## Etap 1 — Brief i strategia marki ⬜
+## Etap 1 — Brief i strategia marki 🟡
 
-- [ ] `intake/*` wypełnione przez właściciela repo / klienta
-- [ ] `00-project-brief.md` — klient, oferta, grupy, lejek, zakres, KPI
-- [ ] `10-brand-strategy.md` — pozycjonowanie, poziom, ton, bank haseł
+- [x] `intake/01-branding-input.md` — branding z dostarczonego brand briefu
+- [x] `intake/02-wireframe-input.md` — zakres strony i podstron
+- [ ] `intake/03-business-facts.md` — prawdziwe dane firmy
+- [x] `00-project-brief.md` — klient, oferta, grupy, lejek; KPI i fakty operacyjne nadal TODO(brief)
+- [x] `10-brand-strategy.md` — pozycjonowanie, poziom, ton, bank haseł
 - [ ] `src/data/site.ts` — prawdziwe NAP, godziny, social
-- [ ] Akceptacja właściciela repo
+- [ ] Akceptacja kompletnego briefu przez właściciela repo
 
 **Blokuje wszystko poniżej.**
 
-## Etap 2 — Branding i tokeny ⬜
+## Etap 2 — Branding i tokeny 🟡
 
-- [ ] `01-brand-and-design.md` wypełniony
-- [ ] `src/styles/theme.css` — wszystkie `TODO(brand)` zastąpione
-- [ ] Fonty podłączone przez `next/font`, subset `latin-ext`
-- [ ] `cn.ts` zaktualizowany, testy przechodzą
-- [ ] Kolory motywu w layoucie i w manifeście zgodne z `--color-canvas`
+- [x] `01-brand-and-design.md` — kierunek strategiczny i guardraile wizualne
+- [x] `src/styles/theme.css` — wszystkie `TODO(brand)` zastąpione
+- [x] Fonty podłączone przez `next/font`, subset `latin-ext`
+- [x] `cn.ts` zweryfikowany, testy przechodzą
+- [x] Kolory motywu w layoucie i w manifeście zgodne z `--color-canvas`
 - [ ] `/system` — kontrast AA dla wszystkich par do czytania
-- [ ] ADR „Wartości brandowe w tokenach” zapisany
+- [x] ADR „Wartości brandowe w tokenach” zapisany
 
 ## Etap 3 — Nawigacja i szkielet strony ⬜
 
-- [ ] `SECTION_IDS` z wireframe'u
-- [ ] `ROUTES` i `INDEXABLE_ROUTES`
-- [ ] Navbar, footer, menu mobilne, przełącznik języka
-- [ ] Metadane per trasa, bez duplikatów `title`
+- [x] `SECTION_IDS` z wireframe'u
+- [x] `ROUTES` i `INDEXABLE_ROUTES`
+- [x] Navbar, footer, menu mobilne, przełącznik języka
+- [x] Metadane per trasa, bez duplikatów `title`
 
 ## Etap 4 — Sekcje strony głównej ⬜
 
 Tabela prowadzona równolegle z tabelą sekcji w briefie.
 
-| #   | Sekcja | Spec | Implementacja | Blokada |
-| --- | ------ | ---- | ------------- | ------- |
-| 01  |        | ⬜   | ⬜            |         |
+| #   | Sekcja             | Spec | Implementacja | Blokada          |
+| --- | ------------------ | ---- | ------------- | ---------------- |
+| 01  | Homepage DŻENDŻERA | ✅   | ✅ P0/P1      | GSAP motion pass |
 
 ## Etap 5 — Podstrony ⬜
 

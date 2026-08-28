@@ -46,11 +46,6 @@ export function formatPriceFrom(amount: number, locale: Locale, prefix: string):
   return `${prefix}${NBSP}${formatPrice(amount, locale)}`
 }
 
-/** `1` -> `01`. Section eyebrows and process steps are always two digits. */
-export function formatOrdinal(index: number): string {
-  return String(index).padStart(2, '0')
-}
-
 /** `4.9` -> `4,9` in Polish, `4.9` in English. Ratings, stats, technical values. */
 export function formatDecimal(value: number, locale: Locale, fractionDigits = 1): string {
   return new Intl.NumberFormat(NUMBER_LOCALE[locale], {

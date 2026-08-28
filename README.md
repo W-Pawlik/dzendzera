@@ -1,9 +1,9 @@
-# Website Template — strony wizytówki (Next.js 16)
+# DŻENDŻERA — strona fotografa (Next.js 16)
 
-Startowe repozytorium do budowania **stron wizytówek małych i średnich firm** (landing lub
-landing + podstrony), z gotowym systemem instrukcji dla agenta AI.
+Serwis marki fotografa Macieja Dżendżery: **SPORT • MOTORSPORT • WILDLIFE**. Głównym celem
+strony jest pozyskiwanie jakościowych zapytań o fotografowanie sportu i motorsportu.
 
-Templatka nie zawiera żadnej marki, żadnej stylistyki i żadnej treści. Zawiera:
+Repozytorium powstało na bazie templatki stron wizytówkowych i zawiera:
 
 - **system instrukcji AI** (`.agents/`) — kontrakt: architektura, praktyki kodowania, system
   animacji, testy, dostępność, SEO, definicja ukończenia zadania,
@@ -13,9 +13,12 @@ Templatka nie zawiera żadnej marki, żadnej stylistyki i żadnej treści. Zawie
 - **formularze wejściowe** (`.agents/intake/`) do wypełnienia przez klienta: branding,
   wireframe, treść i fakty o firmie.
 
-Wartości wizualne w `src/styles/theme.css` są **neutralnymi placeholderami** (skala szarości)
-oznaczonymi `TODO(brand)`. Wypełnia je pierwszy etap projektu, na podstawie dostarczonego
-dokumentu brandingowego.
+Strategia marki jest zapisana w [`.agents/10-brand-strategy.md`](.agents/10-brand-strategy.md),
+a kierunek wizualny w [`.agents/01-brand-and-design.md`](.agents/01-brand-and-design.md).
+Wartości HEX, fonty i zasady layoutu są wdrożone w `src/styles/theme.css` oraz w ładowaniu
+`next/font`; decyzję zamyka [ADR-0010](.agents/decisions/0010-brand-values-in-tokens.md). Finalne
+logo i część danych biznesowych nadal są oznaczone jako `TODO(brand)` lub `TODO(brief)`, ponieważ
+dokument źródłowy ich nie zawiera.
 
 ## Jak zacząć nowy projekt
 
@@ -36,8 +39,8 @@ pnpm check
 pnpm dev        # → http://localhost:3000  (przekierowuje na /pl)
 ```
 
-Potem **oddaj sterowanie agentowi**: otwórz repo w Claude Code i poproś o wykonanie procedury
-z [`.agents/11-bootstrap.md`](.agents/11-bootstrap.md). Do tego potrzebne są trzy dokumenty
+Przed implementacją agent musi przeczytać [`.agents/README.md`](.agents/README.md) oraz wykonać
+procedurę z [`.agents/11-bootstrap.md`](.agents/11-bootstrap.md). Do tego potrzebne są trzy dokumenty
 wejściowe — szablony leżą w [`.agents/intake/`](.agents/intake/README.md):
 
 | Dokument                | Co zawiera                                      |
@@ -46,8 +49,9 @@ wejściowe — szablony leżą w [`.agents/intake/`](.agents/intake/README.md):
 | `02-wireframe-input.md` | lista sekcji, kolejność, podstrony, CTA         |
 | `03-business-facts.md`  | NAP, godziny, ceny, usługi, opinie, dane prawne |
 
-Agent na ich podstawie wypełnia brief, strategię marki, kierunek wizualny i tokeny, dopisuje ADR
-z zatwierdzoną warstwą wizualną, a potem specyfikuje i implementuje sekcje.
+Branding został już zarchiwizowany w `.agents/intake/01-branding-input.md`, a strategia i
+kierunek są częściowo przeniesione do dokumentacji projektu. Nadal trzeba uzupełnić wireframe,
+fakty o firmie, tokeny, fonty i ADR warstwy wizualnej, a dopiero potem specyfikować i implementować sekcje.
 
 ## Stack
 

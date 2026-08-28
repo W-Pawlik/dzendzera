@@ -8,15 +8,15 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 <!-- END:nextjs-agent-rules -->
 
-# TODO(brief): NAZWA PROJEKTU
+# DŻENDŻERA — strona fotografa sportu, motorsportu i dzikiej natury
 
-> **Ten plik jest jeszcze w stanie templatki.** Zanim zaczniesz implementować cokolwiek,
-> przejdź procedurę z [`.agents/11-bootstrap.md`](.agents/11-bootstrap.md) — ona każe
-> wypełnić brief, markę i tokeny, a na końcu przepisać ten nagłówek na prawdziwy opis
-> projektu i usunąć ten cytat.
+DŻENDŻERA to marka fotografa Macieja Dżendżery, tworzącego dynamiczne, autentyczne obrazy o
+jakości editorialowej i komercyjnej. Strona jest dla organizatorów, zespołów, sportowców,
+kierowców, sponsorów i marek; jej jedynym celem jest pozyskiwanie jakościowych zapytań o
+fotografowanie sportu i motorsportu, przy jednoczesnym budowaniu autorytetu przez portfolio
+wildlife.
 
-TODO(brief): jedno–trzy zdania: co to za firma, dla kogo jest strona, jaki jest jej jedyny cel.
-TODO(brief): poziom marki i jednozdaniowa idea (z `.agents/10-brand-strategy.md`).
+Poziom marki: **premium specialist / upper-middle professional**. Idea marki: **INSTINCT IN MOTION.**
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 4 · Motion · GSAP · Zod · Vitest.
 Scroll natywny, bez biblioteki smooth-scroll ([ADR-0004](.agents/decisions/0004-native-scroll.md)).
@@ -46,7 +46,15 @@ Minimum na start:
 
 ## Stan projektu
 
-TODO(brief): co jest gotowe, co jest w trakcie, co blokuje publikację.
+Strategia marki i podstawowy kierunek komunikacji zostały przeniesione z dostarczonego brand
+briefu do `.agents/10-brand-strategy.md`; kierunek wizualny zapisano w
+`.agents/01-brand-and-design.md`. Brief projektu jest częściowo wypełniony.
+
+W trakcie: zebranie wireframe'u, prawdziwych danych firmy, finalnych zdjęć, logo, fontów i
+wartości kolorów. Publikację blokują brak potwierdzonych danych operacyjnych, praw do portfolio,
+odbiorcy formularza, języka strony oraz finalnych decyzji wizualnych. Nie implementujemy sekcji
+bez specyfikacji w `.agents/specs/`.
+
 Aktualny plan i status: [`.agents/specs/00-implementation-plan.md`](.agents/specs/00-implementation-plan.md).
 
 ## Twarde zasady

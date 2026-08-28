@@ -50,9 +50,10 @@ export function createContactSchema(messages: ContactMessages) {
       .min(1, { error: messages.name })
       .max(CONTACT_LIMITS.name, { error: tooLong(CONTACT_LIMITS.name) }),
 
-    // The phone is the point of the form on a local business site: it is the channel
-    // that converts. Email is the optional one.
-    phone: z.string().trim().regex(PHONE_PATTERN, { error: messages.phone }),
+    phone: z
+      .union([z.literal(''), z.string().trim().regex(PHONE_PATTERN, { error: messages.phone })])
+      .optional()
+      .transform((value) => (value ? value : undefined)),
 
     email: z
       .union([z.literal(''), z.email({ error: messages.email })])
@@ -62,6 +63,22 @@ export function createContactSchema(messages: ContactMessages) {
     // A choice, so an absent value means "not answered" and gets its own message
     // rather than Zod's default enum complaint.
     topic: z.enum(CONTACT_TOPICS, { error: messages.topic }),
+
+    date: z
+      .string()
+      .trim()
+      .max(CONTACT_LIMITS.date, { error: tooLong(CONTACT_LIMITS.date) })
+      .optional(),
+    location: z
+      .string()
+      .trim()
+      .max(CONTACT_LIMITS.location, { error: tooLong(CONTACT_LIMITS.location) })
+      .optional(),
+    usage: z
+      .string()
+      .trim()
+      .max(CONTACT_LIMITS.usage, { error: tooLong(CONTACT_LIMITS.usage) })
+      .optional(),
 
     message: z
       .string()

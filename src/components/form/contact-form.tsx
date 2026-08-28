@@ -4,6 +4,7 @@ import { useActionState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { CONTROL_CLASS, Field } from '@/components/ui/field'
+import { FocusPoint } from '@/components/ui/focus-point'
 import { CONTACT_LIMITS, CONTACT_TOPICS } from '@/data/contact'
 import type { Locale } from '@/i18n/config'
 import type { Dictionary } from '@/i18n/dictionaries'
@@ -32,7 +33,7 @@ export function ContactForm({ locale, copy }: ContactFormProps) {
 
   if (state.status === 'success') {
     return (
-      <div role="status" className="max-w-measure">
+      <div role="status" className="max-w-measure reveal-shown">
         <p className="font-display text-display-card">{copy.successTitle}</p>
         <p className="mt-3 text-body text-content-secondary">{copy.successBody}</p>
       </div>
@@ -61,7 +62,7 @@ export function ContactForm({ locale, copy }: ContactFormProps) {
         )}
       </Field>
 
-      <Field label={copy.fields.phone} required error={fieldErrors?.phone?.[0]}>
+      <Field label={copy.fields.phone} hint={copy.optional} error={fieldErrors?.phone?.[0]}>
         {({ id, describedBy, invalid }) => (
           <input
             id={id}
@@ -91,27 +92,55 @@ export function ContactForm({ locale, copy }: ContactFormProps) {
         )}
       </Field>
 
-      <Field label={copy.fields.topic} required error={fieldErrors?.topic?.[0]}>
+      <fieldset className="mt-10">
+        <legend className="font-mono text-label text-content-tertiary uppercase">
+          {copy.fields.topic}
+        </legend>
+        <div className="mt-4 grid gap-2 sm:grid-cols-2">
+          {CONTACT_TOPICS.map((topic) => (
+            <label
+              key={topic}
+              className="group flex min-h-14 cursor-pointer items-center gap-3 border-b border-line px-1 py-3 text-body text-content-secondary has-[:checked]:border-accent has-[:checked]:text-content"
+            >
+              <FocusPoint className="size-1.5 opacity-0 transition-opacity duration-[var(--duration-fast)] group-has-[:checked]:opacity-100" />
+              <input
+                type="radio"
+                name="topic"
+                value={topic}
+                className="size-4 accent-[var(--color-accent)]"
+              />
+              <span>{copy.topics[topic]}</span>
+            </label>
+          ))}
+        </div>
+        <p aria-live="polite" className="min-h-5 text-body-sm text-danger">
+          {fieldErrors?.topic?.[0]}
+        </p>
+      </fieldset>
+
+      <Field label={copy.fields.date} hint={copy.optional} error={fieldErrors?.date?.[0]}>
         {({ id, describedBy, invalid }) => (
-          <select
+          <input
             id={id}
-            name="topic"
-            defaultValue=""
+            name="date"
+            maxLength={80}
             aria-describedby={describedBy}
             aria-invalid={invalid || undefined}
             className={CONTROL_CLASS}
-          >
-            {/* Empty and disabled, so "not answered" is a real state the schema can
-                reject with our own message instead of defaulting to the first topic. */}
-            <option value="" disabled>
-              —
-            </option>
-            {CONTACT_TOPICS.map((topic) => (
-              <option key={topic} value={topic}>
-                {copy.topics[topic]}
-              </option>
-            ))}
-          </select>
+          />
+        )}
+      </Field>
+
+      <Field label={copy.fields.location} hint={copy.optional} error={fieldErrors?.location?.[0]}>
+        {({ id, describedBy, invalid }) => (
+          <input
+            id={id}
+            name="location"
+            maxLength={120}
+            aria-describedby={describedBy}
+            aria-invalid={invalid || undefined}
+            className={CONTROL_CLASS}
+          />
         )}
       </Field>
 
@@ -122,6 +151,20 @@ export function ContactForm({ locale, copy }: ContactFormProps) {
             name="message"
             rows={5}
             maxLength={CONTACT_LIMITS.message}
+            aria-describedby={describedBy}
+            aria-invalid={invalid || undefined}
+            className={CONTROL_CLASS}
+          />
+        )}
+      </Field>
+
+      <Field label={copy.fields.usage} hint={copy.optional} error={fieldErrors?.usage?.[0]}>
+        {({ id, describedBy, invalid }) => (
+          <textarea
+            id={id}
+            name="usage"
+            maxLength={240}
+            rows={2}
             aria-describedby={describedBy}
             aria-invalid={invalid || undefined}
             className={CONTROL_CLASS}

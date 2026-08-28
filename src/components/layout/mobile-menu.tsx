@@ -11,6 +11,7 @@ type MobileMenuProps = {
   openLabel: string
   closeLabel: string
   items: ReadonlyArray<{ href: string; label: string }>
+  cta: { href: string; label: string }
 }
 
 /**
@@ -21,7 +22,7 @@ type MobileMenuProps = {
  * Escape, the focus trap and the scroll lock come from `Overlay`, so they are not
  * reimplemented here.
  */
-export function MobileMenu({ openLabel, closeLabel, items }: MobileMenuProps) {
+export function MobileMenu({ openLabel, closeLabel, items, cta }: MobileMenuProps) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -51,6 +52,13 @@ export function MobileMenu({ openLabel, closeLabel, items }: MobileMenuProps) {
               ))}
             </ul>
           </nav>
+          <Link
+            href={cta.href}
+            onClick={() => setOpen(false)}
+            className="mt-auto border-b border-content pb-3 font-display text-display-card text-content"
+          >
+            {cta.label}
+          </Link>
         </div>
       </Overlay>
     </>

@@ -6,7 +6,6 @@ import { Headline } from './headline'
 import { SectionLabel } from './section-label'
 
 type SectionHeaderProps = {
-  index: number
   label: string
   headlineLines: readonly string[]
   /** Short supporting copy, placed in the right-hand columns on desktop. */
@@ -25,7 +24,6 @@ type SectionHeaderProps = {
  * `SectionLabel` and `Headline` directly (.agents/01-brand-and-design.md).
  */
 export function SectionHeader({
-  index,
   label,
   headlineLines,
   aside,
@@ -36,7 +34,7 @@ export function SectionHeader({
   return (
     <div className={cn('grid grid-cols-12 gap-grid', className)}>
       <div className="col-span-12 lg:col-span-7">
-        <SectionLabel index={index} tone={tone} className="mb-7">
+        <SectionLabel tone={tone} className="mb-7">
           {label}
         </SectionLabel>
         <Headline lines={headlineLines} className={headlineClassName} />

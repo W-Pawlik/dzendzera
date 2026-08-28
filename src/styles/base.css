@@ -10,8 +10,8 @@
    * variables — one indirection, so a typeface swap touches two files.
    *
    * The fallbacks matter: they are what renders if the self-hosted file fails.
-   * TODO(brand): point --font-brand-display and --font-brand-sans at the real
-   * families and keep --font-brand-mono for utility type.
+   * DŻENDŻERA uses Anybody for display, IBM Plex Sans for body/UI and IBM Plex Mono
+   * for metadata only. The values are attached to <html> by next/font.
    */
   /* The `var(..., fallback)` form matters: until next/font is wired up the variables
    * do not exist, and a bare `var(--missing)` in a font-family list invalidates the
@@ -23,16 +23,18 @@
   /* Duration scale. Not a Tailwind theme namespace, so consume it as
    * `duration-[var(--duration-base)]` in CSS transitions.
    * Mirrored in src/lib/motion/tokens.ts for JS-driven animation. */
-  --duration-instant: 120ms;
+  --duration-instant: 160ms;
   --duration-fast: 200ms;
-  --duration-base: 320ms;
-  --duration-slow: 480ms;
+  --duration-base: 360ms;
+  --duration-slow: 560ms;
+  --duration-drawer: 480ms;
   --duration-reveal: 700ms;
-  --duration-hero: 1600ms;
+  --duration-hero: 1200ms;
 
-  /* Navbar height at rest and once the page has been scrolled. */
-  --navbar-height: 5rem;
-  --navbar-height-scrolled: 4.5rem;
+  /* Shared geometry for the sticky navbar and CSS reveals. */
+  --navbar-height: 5.5rem;
+  --navbar-height-scrolled: 5.25rem;
+  --motion-reveal-distance: 28px;
 }
 
 @layer base {
@@ -56,7 +58,7 @@
     color: var(--color-content);
     font-family: var(--font-sans);
     font-size: var(--text-body);
-    line-height: 1.6;
+    line-height: var(--text-body--line-height);
     text-rendering: optimizeLegibility;
     /* Horizontal overflow is always a bug here — full-bleed media must be clipped
      * by its own container, not by the document. */
@@ -79,7 +81,7 @@
   :focus-visible {
     outline: 2px solid var(--color-accent);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: var(--radius-control);
   }
 
   ::selection {

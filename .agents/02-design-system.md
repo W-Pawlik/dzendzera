@@ -4,6 +4,25 @@ Ten dokument opisuje **architekturę** warstwy wizualnej: gdzie mieszkają warto
 tokeny, czego nie wolno wpisać w komponent. Konkretne wartości należą do
 [01-brand-and-design.md](01-brand-and-design.md) i do `src/styles/theme.css`.
 
+## Kontrakt DŻENDŻERA
+
+Ten projekt używa kierunku **FIELD / FRAME / MOTION** — interaktywnego editorialu i moving
+contact sheet. Fotografia jest głównym interfejsem; UI ma być ciche i precyzyjne.
+
+- Paleta: `#090A09` / `#10120F` / `#161814` / `#1D201B`, tekst `#F1EEE6` i `#B6B2A9`, jasna sekcja `#E9E4D8`, akcent ochrowy `#C98B3C` i hover `#E0A452`.
+- Akcent zajmuje maksymalnie 3–5% odczucia kolorystycznego i nie tworzy dużych powierzchni, gradientów, glow ani złotych ramek.
+- Typografia: `Anybody Variable` — display, `IBM Plex Sans` — body/UI, `IBM Plex Mono` — metadata i indeksy. Oś `wdth` Anybody jest subtelnym, sporadycznym detalem.
+- Layout: 12 kolumn desktop, 8 tablet, 4 mobile; canvas do 1760 px; fotografie mogą być full-bleed i zachowują swoje proporcje.
+- Geometria: radiusy 0–2 px, border 1 px, bez box-shadow jako hierarchii; domyślnie używamy rzędów, pasów editorialowych, split layoutów i pełnych paneli zamiast kart.
+- Galeria: hero frame, contact strip, story pair, full-bleed chapter i thumb rail. Nie stosujemy jednego masonry gridu dla całego portfolio.
+- Motyw `FOCUS POINT` może być małą kropką przy indeksie, kategorii, hoverze lub revealu, ale nigdy nie może przypominać celownika, autofocusu ani ikony aparatu.
+- Na jedną stronę przypada najwyżej jeden główny rozdział z pinned horizontal scroll; na mobile wraca naturalny pionowy flow. Nie dodajemy Lenis, zgodnie z [ADR-0004](decisions/0004-native-scroll.md).
+- Motion wspiera moment, antycypację i kierunek; nie animujemy wszystkiego. Przy reduced motion wyłączamy pinning, scrub, parallax i zmianę osi `wdth`, a treść zostaje dostępna w naturalnej kolejności.
+
+Źródłem dokładnego mapowania tokenów i zasad komponentów jest
+[`01-brand-and-design.md`](01-brand-and-design.md); źródłem wdrożonych wartości jest
+`src/styles/theme.css` i `src/styles/base.css`.
+
 ## Jak stylujemy
 
 **Tailwind CSS v4, utility-first, bez wyjątków.**
@@ -146,7 +165,7 @@ dają dwa języki animacji na jednej stronie.
 | --------------- | ----------------------------------------------------------------- |
 | `Container`     | pozioma rama treści (`shell` / `measure`)                         |
 | `Section`       | rytm pionowy i ton jednej sekcji                                  |
-| `SectionLabel`  | mono eyebrow z numeracją (`01 / ETYKIETA`)                        |
+| `SectionLabel`  | mono eyebrow z krótką etykietą, bez numeracji                     |
 | `Headline`      | nagłówek wieloliniowy z jawnym łamaniem linii                     |
 | `SectionHeader` | powtarzalny opener sekcji: label + headline + opcjonalny akapit   |
 | `Button`        | `Button`, `ButtonLink`, `CtaArrow`                                |

@@ -30,6 +30,9 @@ export async function submitContact(
     phone: formData.get('phone'),
     email: formData.get('email'),
     topic: formData.get('topic'),
+    date: formData.get('date'),
+    location: formData.get('location'),
+    usage: formData.get('usage'),
     message: formData.get('message'),
     // A checkbox is absent from FormData when unchecked, and `'on'` when checked.
     consent: formData.get('consent') === 'on',

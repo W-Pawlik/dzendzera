@@ -62,6 +62,15 @@ Obietnice, których nie kontrolujemy: „zawsze tego samego dnia”, „naprawim
 
 Lista rozszerzona per projekt: [10-brand-strategy.md](10-brand-strategy.md#zakazane-zwroty).
 
+### DŻENDŻERA — dodatkowe zasady
+
+- Piszemy o momencie, ruchu, napięciu, świetle, historii wydarzenia, zastosowaniu zdjęć i konkretach współpracy.
+- Krótkie bloki i więcej czasowników; ograniczamy przymiotniki.
+- Pokazujemy trzy światy marki: `SPORT / MOTORSPORT / WILDLIFE`, ale nie udajemy, że mają identyczny model sprzedaży.
+- „Portfolio” opisujemy jako konkretne historie/reportaże, gdy użytkownik ma wejść w kontekst realizacji.
+- Główne CTA brzmi **„Sprawdź dostępność / Zapytaj o termin”**, a secondary CTA **„Zobacz wybrane historie”** — zgodnie z bankiem haseł.
+- Nie używamy języka black & gold luxury, wedding-style, agresywnego racingu ani generycznej „pasji”; pełna lista jest w strategii marki.
+
 ## Zasady redakcyjne
 
 ### Ceny
@@ -75,7 +84,7 @@ Lista rozszerzona per projekt: [10-brand-strategy.md](10-brand-strategy.md#zakaz
 ### Liczby i oceny
 
 - Separator dziesiętny zgodny z locale (`4,9` w PL) — przez `formatDecimal()`.
-- Numeracja sekcji i kroków zawsze dwucyfrowa: `01`, `02`. Przez `formatOrdinal()`.
+- Etykiety sekcji i kroków są krótkimi nazwami opisowymi; nie dodajemy do nich numeracji.
 
 ### Typografia treści
 

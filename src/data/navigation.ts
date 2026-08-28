@@ -7,10 +7,23 @@
  *
  * A section renders exactly the id listed here. Nothing anchors to a string literal.
  *
- * TODO(brief): replace with the sections from the wireframe, in page order.
+ * Homepage anchors follow the approved homepage wireframe in `.agents/specs/page-home.md`.
  */
 export const SECTION_IDS = {
+  hero: 'hero',
+  fields: 'fields',
+  performance: 'performance',
+  performanceGallery: 'performance-gallery',
+  performanceStory: 'performance-story',
+  wildlife: 'wildlife',
+  wildlifeGallery: 'wildlife-gallery',
+  wildlifeOffer: 'wildlife-offer',
+  about: 'about',
+  stories: 'stories',
+  pricing: 'pricing',
+  process: 'process',
   contact: 'contact',
+  offer: 'offer',
 } as const
 
 export type SectionId = (typeof SECTION_IDS)[keyof typeof SECTION_IDS]
@@ -21,8 +34,9 @@ export type SectionId = (typeof SECTION_IDS)[keyof typeof SECTION_IDS]
  * Four entries at most: the navbar must not compete with the hero, and a menu is not a
  * table of contents (ADR-0006).
  *
- * TODO(brief): align with `ROUTES` once the brief lists the pages.
+ * Four quiet entries keep the navbar from competing with the photography; deeper sections
+ * remain reachable through in-page CTAs and the mobile drawer.
  */
-export const NAV_ITEM_KEYS = ['contact'] as const
+export const NAV_ITEM_KEYS = ['performance', 'wildlife', 'stories', 'about'] as const
 
 export type NavItemKey = (typeof NAV_ITEM_KEYS)[number]

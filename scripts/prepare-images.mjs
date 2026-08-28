@@ -35,10 +35,6 @@ const MIN_SAVING = 0.1
  * Max width per image, derived from the widest CSS box each one can occupy, doubled for
  * high-density screens and then capped where the extra detail stops being visible.
  *
- * TODO(brief): add an entry per photograph. A file that is not listed here is skipped —
- * it still renders, at its original size and without a placeholder, which is exactly the
- * problem this script exists to solve.
- *
  * Sizes that usually fit a business-card site:
  *   hero, full-bleed media          1600-2048
  *   half-shell / eight columns      1400
@@ -46,7 +42,30 @@ const MIN_SAVING = 0.1
  *   square thumbnails               900
  */
 const TARGETS = {
-  // 'hero-example': { width: 1600, quality: 72 },
+  'actual-sport-01': { width: 1400, quality: 82 },
+  'actual-sport-02': { width: 1000, quality: 82 },
+  'actual-sport-03': { width: 1000, quality: 82 },
+  'actual-sport-04': { width: 1000, quality: 82 },
+  'actual-sport-05': { width: 1000, quality: 82 },
+  'actual-sport-06': { width: 1000, quality: 82 },
+  'actual-sport-07': { width: 1000, quality: 82 },
+  'actual-sport-08': { width: 1000, quality: 82 },
+  'actual-sport-09': { width: 1000, quality: 82 },
+  'actual-sport-10': { width: 1000, quality: 82 },
+  'actual-wildlife-01': { width: 1000, quality: 82 },
+  'actual-wildlife-02': { width: 1000, quality: 82 },
+  'actual-wildlife-03': { width: 1000, quality: 82 },
+  'actual-wildlife-04': { width: 1000, quality: 82 },
+  'actual-wildlife-05': { width: 1000, quality: 82 },
+  'actual-wildlife-06': { width: 1000, quality: 82 },
+  'actual-wildlife-07': { width: 1000, quality: 82 },
+  'actual-wildlife-08': { width: 1000, quality: 82 },
+  'actual-wildlife-09': { width: 1000, quality: 82 },
+  'actual-wildlife-10': { width: 1000, quality: 82 },
+  'actual-wildlife-11': { width: 1000, quality: 82 },
+  'actual-wildlife-12': { width: 1000, quality: 82 },
+  'actual-wildlife-13': { width: 1000, quality: 82 },
+  'actual-wildlife-14': { width: 1000, quality: 82 },
 }
 
 const kb = (bytes) => `${Math.round(bytes / 1024)}kB`

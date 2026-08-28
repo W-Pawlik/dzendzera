@@ -19,6 +19,7 @@ const FONT_SIZES = [
   'body',
   'body-sm',
   'label',
+  'section-label',
   'meta',
   'button',
 ]

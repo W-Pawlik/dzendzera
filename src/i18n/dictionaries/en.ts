@@ -1,20 +1,11 @@
 import type { Dictionary } from '../dictionaries'
 
-/**
- * Secondary-language copy, typed against the main dictionary: a missing key is a compile
- * error. A **bad** translation is not, so this file is reviewed by a human.
- *
- * Not a word-for-word translation — the same thought said in English. Proper nouns,
- * brand names and technical service names stay as they are.
- *
- * TODO(brief): replace the placeholders, same as in pl.ts.
- */
 export const en: Dictionary = {
   meta: {
-    title: 'TODO(brief): Company name — what it does',
-    description: 'TODO(brief): one sentence: what the company does, for whom, where.',
+    title: 'Maciej Dżendżera - Sport, motorsport and wildlife photographer',
+    description:
+      'Photography of sport, motorsport and wild places. Images built around the moment, movement and the story of the whole event.',
   },
-
   common: {
     skipToContent: 'Skip to content',
     from: 'from',
@@ -24,79 +15,280 @@ export const en: Dictionary = {
     openingHours: 'Opening hours',
     languageSwitcher: 'Change language',
   },
-
   nav: {
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     items: {
-      offer: 'TODO(brief): Services',
-      about: 'TODO(brief): About',
+      performance: 'Performance',
+      wildlife: 'Wildlife',
+      stories: 'Stories',
+      about: 'About',
+      offer: 'Offer',
       contact: 'Contact',
     },
-    cta: 'TODO(brand): CTA from the phrase bank',
+    cta: 'Check availability',
   },
-
-  footer: {
-    navTitle: 'Site',
-    contactTitle: 'Contact',
-    rights: 'All rights reserved.',
-  },
-
+  footer: { navTitle: 'Site', contactTitle: 'Contact', rights: 'All rights reserved.' },
   home: {
-    label: 'Skeleton',
-    headline: ['The template is ready.', 'The content is not.'],
-    body: 'Fill in the brief and the visual direction, then specify sections one by one. Procedure: .agents/11-bootstrap.md.',
-    cta: 'Open the design system',
+    hero: {
+      headline: ['INSTINCT', 'IN MOTION.'],
+      lead: 'Photography of moments that never wait for a repeat.',
+      primaryCta: 'Check availability',
+      secondaryCta: 'See selected stories',
+    },
+    images: {
+      heroSportAlt: 'Football player during a match',
+      heroMotorsportAlt: 'Athlete captured in dynamic action',
+      heroWildlifeAlt: 'Wildlife captured at dawn',
+      performanceWideAlt: 'Football player during a match',
+      performanceActionAlt: 'Football player in motion',
+      performanceDetailAlt: 'Detail of sporting competition',
+      performanceCrowdAlt: 'Frame from a football match',
+      motorsportWideAlt: 'Dynamic frame from a sporting event',
+      motorsportDetailAlt: 'Detail of sporting movement',
+      performanceTeamAlt: 'Athlete during a sporting event',
+      performanceFinishAlt: 'A moment of sporting competition',
+      performanceKickAlt: 'Athlete taking a shot',
+      performanceDuelAlt: 'Two athletes in direct competition',
+      wildlifeEnvironmentAlt: 'Wildlife in an open landscape',
+      wildlifeParallaxAlt: 'A person facing a snow-covered mountain beneath the night sky',
+      wildlifeDetailAlt: 'Wild animal captured in a close frame',
+      wildlifeFlightAlt: 'Bird of prey in flight',
+      wildlifeForestAlt: 'Deer in a misty landscape',
+      wildlifeStillnessAlt: 'Animal in quiet light',
+      wildlifeSpaceAlt: 'Bird against an evening sky',
+      wildlifePigAlt: 'Wild animal on a forest path',
+      wildlifePigDetailAlt: 'Close frame of a wild animal',
+      wildlifeDuckAlt: 'Duck flying above the water',
+      wildlifeHawkAlt: 'Hawk gliding against the sky',
+      aboutAlt: 'Wildlife frame from fieldwork',
+    },
+    fields: {
+      label: 'TWO RHYTHMS',
+      lead: 'The same instinct. Two completely different rhythms.',
+      performance: {
+        name: 'PERFORMANCE',
+        descriptor: 'SPORT AND MOTORSPORT',
+        body: 'Movement, contact, speed. Material for athletes, teams, events and brands.',
+        cta: 'Enter Performance',
+        steps: ['Start and setup', 'Reading the space', 'Point of contact'],
+      },
+      wildlife: {
+        name: 'WILDLIFE',
+        descriptor: 'WILDLIFE AND OUTDOOR',
+        body: 'Observation, patience and light. Author series, editorial and licensing.',
+        cta: 'Enter Wildlife',
+        steps: ['Light and terrain', 'Following behaviour', 'The quiet moment'],
+      },
+    },
+    performance: {
+      intro: {
+        label: 'PERFORMANCE',
+        headline: ['READ THE GAME.', 'FEEL THE SPEED.'],
+        lead: 'A strong frame begins a moment earlier, before the action actually happens.',
+        body: 'I photograph matches, competitions, athletes, teams and motorsport. Not only the action, but everything that builds the story: preparation, people, detail, emotion and sponsor context.',
+        tags: ['SPORT', 'MOTORSPORT'],
+      },
+      gallery: {
+        label: 'CONTACT SHEET',
+        pause: [
+          'It is not about one photograph.',
+          'It is about material that tells the whole event.',
+        ],
+      },
+      offer: {
+        label: 'OFFER',
+        headline: ['FROM THE FIRST', 'MINUTE TO THE LAST FRAME.'],
+        lead: 'I will take care of every detail.',
+        rows: [
+          {
+            title: 'EVENT COVERAGE',
+            meta: 'Matches / competitions / tournaments / events',
+            body: 'A full event report: action, emotion, athletes, audience, backstage, details and partner exposure.',
+            price: 'Scope and quote after briefing',
+            cta: 'Explore the scope',
+          },
+          {
+            title: 'ATHLETE / TEAM SESSION',
+            meta: 'Athletes / coaches / clubs / teams',
+            body: 'Sessions for athletes, coaches, clubs and teams. Material for social media, websites, sponsors and personal brands.',
+            price: 'Scope and quote after briefing',
+            cta: 'Explore the scope',
+          },
+          {
+            title: 'MOTORSPORT COVERAGE',
+            meta: 'Track / paddock / pit / team',
+            body: 'Track, paddock, pit, driver, team, car, sponsors and the rhythm of the whole day.',
+            price: 'Quoted by scope / day',
+            cta: 'Explore the scope',
+          },
+          {
+            title: 'DRIVER / TEAM CONTENT DAY',
+            meta: 'Dedicated content session',
+            body: 'A dedicated content session for a driver, team or sponsor.',
+            price: 'Individual quote',
+            cta: 'Explore the scope',
+          },
+        ],
+        footnote: 'Price ranges will be added after confirmation with the photographer.',
+        drawerLabel: 'Offer details',
+        drawerClose: 'Close details',
+      },
+      story: {
+        title: 'One event. One rhythm.',
+        lead: 'Not only the defining action, but everything that happened between it.',
+        cta: 'See the full story',
+      },
+    },
+    transition: { statement: ['After movement comes silence.', 'The same instinct remains.'] },
+    wildlife: {
+      intro: {
+        label: 'WILDLIFE',
+        headline: ['WAIT.', 'WATCH.', 'REACT.'],
+        lead: 'Sometimes the best photograph takes a fraction of a second. Sometimes hours without a single movement.',
+        body: 'Wildlife is the second rhythm of the same practice: observation, anticipating behaviour and waiting for a moment that cannot be directed.',
+      },
+      gallery: {
+        label: 'FIELD NOTES',
+        captions: [
+          'ENVIRONMENT',
+          'DETAIL',
+          'FLIGHT / MOVEMENT',
+          'PAIR',
+          'STILLNESS',
+          'SPACE',
+          'CLOSENESS',
+          'GAZE',
+          'PASSAGE',
+          'DAWN',
+        ],
+      },
+      offer: {
+        label: 'WORK WITH ME',
+        headline: ['IMAGES FROM THE FIELD.', 'BUILT FOR REAL USE.'],
+        rows: [
+          {
+            title: 'LICENSING',
+            body: 'Selected photography licensed for publications, campaigns, websites, editorial materials and brand communication.',
+            cta: 'Ask about licensing',
+          },
+          {
+            title: 'EDITORIAL / OUTDOOR COMMISSIONS',
+            body: 'Field assignments for media, outdoor brands, equipment makers and projects connected to nature.',
+            cta: 'Tell me about the project',
+          },
+        ],
+      },
+    },
+    about: {
+      label: 'MACIEJ DŻENDŻERA',
+      headline: ['I WATCH BEFORE', 'I PRESS THE SHUTTER.'],
+      body: 'Most of the work happens before the photograph. Knowing where the athlete will be. How the light will change. When an animal will stop looking one way. Which second of the event will truly matter.',
+      secondary:
+        'That is why sport and wildlife are closer than they look. In both, being there is not enough. You have to anticipate the moment.',
+      cta: 'Ask about working together',
+    },
+    stories: {
+      label: 'SELECTED STORIES',
+      headline: ['NOT A GRID.', 'A SEQUENCE.'],
+      items: [
+        { category: 'SPORT', title: 'Event / to be completed', year: '-' },
+        { category: 'MOTORSPORT', title: 'Session / to be completed', year: '-' },
+        { category: 'WILDLIFE', title: 'Series / to be completed', year: '-' },
+        { category: 'WILDLIFE', title: 'Story / to be completed', year: '-' },
+      ],
+    },
+    pricing: {
+      label: 'PRICING',
+      headline: ['WHAT DOES A SHOOT', 'ACTUALLY COST?'],
+      lead: 'The price depends on time, location, scope and how the material will be used. A final quote follows a short briefing.',
+      rows: [
+        { title: 'Sport / short coverage', value: 'Quoted after briefing' },
+        { title: 'Sport / half day', value: 'Quoted after briefing' },
+        { title: 'Sport / full day', value: 'Quoted after briefing' },
+        { title: 'Athlete / team session', value: 'Quoted after briefing' },
+        { title: 'Motorsport', value: 'By day / scope' },
+        { title: 'Commercial / sponsor', value: 'Individual quote' },
+        { title: 'Wildlife licensing', value: 'Individual quote' },
+      ],
+      footnote: 'Detailed ranges will be confirmed before publication.',
+    },
+    process: {
+      label: 'PROCESS',
+      headline: ['FROM BRIEF', 'TO DELIVERY.'],
+      steps: [
+        { title: 'BRIEF', body: 'Date, place, event type and intended use of the photographs.' },
+        {
+          title: 'PLAN',
+          body: 'I set the scope, priorities, key people / sponsors and required formats.',
+        },
+        { title: 'SHOOT', body: 'A report or session within the agreed scope.' },
+        {
+          title: 'DELIVERY',
+          body: 'Selection, editing and delivery of the finished material as agreed.',
+        },
+      ],
+    },
+    enquiry: {
+      label: 'ENQUIRY',
+      headline: ["WHAT'S", 'HAPPENING NEXT?'],
+      intro: 'Share a few specifics. I will reply with availability and a sensible scope.',
+      direct: 'Prefer to write directly?',
+      directUnavailable: 'Email address will be added before publication.',
+    },
   },
-
   notFound: {
     label: '404',
     headline: 'That page does not exist.',
-    body: 'The address may have changed, or contain a typo.',
+    body: 'The address may have changed or contain a typo.',
     cta: 'Back to the home page',
   },
-
   errorPage: {
     label: 'Error',
     headline: 'Something failed to load.',
-    body: 'Try again. If that does not help, call us — we pick up.',
+    body: 'Try again. If that does not help, call me. I pick up.',
     cta: 'Try again',
   },
-
   contact: {
-    label: 'Contact',
-    headline: ['TODO(brief): contact', 'section headline'],
-    intro: 'TODO(brief): one sentence about what happens after the form is sent.',
-    submit: 'TODO(brand): form CTA',
+    label: 'ENQUIRY',
+    headline: ["WHAT'S", 'HAPPENING NEXT?'],
+    intro: 'Share a few specifics. I will reply with availability and a sensible scope.',
+    submit: 'Check availability',
     submitting: 'Sending...',
     optional: 'optional',
     note: 'No obligation.',
     successTitle: 'Thank you.',
-    successBody: 'TODO(brief): who will get back in touch, and when.',
+    successBody:
+      'Your message was saved. The right contact channel will be connected before launch.',
     errorTitle: 'The message did not go through.',
-    errorBody: 'Try again, or call us — that is the fastest route.',
-    consent: 'TODO(brief): data processing consent wording.',
+    errorBody: 'Try again, or write directly.',
+    consent: 'I agree to my data being processed to answer this message.',
     fields: {
-      name: 'Full name',
+      name: 'Name / company',
       phone: 'Phone',
       email: 'Email',
-      topic: 'Topic',
-      message: 'How can we help?',
+      topic: 'Project type',
+      date: 'Date or range',
+      location: 'Location',
+      message: 'A few words about the project',
+      usage: 'How the photographs will be used',
     },
     topics: {
-      general: 'TODO(brief): general question',
-      offer: 'TODO(brief): quote',
-      service: 'TODO(brief): book a service',
+      sport: 'Sport event',
+      athlete: 'Athlete / team session',
+      motorsport: 'Motorsport',
+      wildlife: 'Wildlife / outdoor',
+      licensing: 'Licensing',
+      other: 'Other',
     },
   },
-
   validation: {
-    name: 'Enter your full name.',
-    phone: 'Enter a phone number (9 digits).',
+    name: 'Enter a name or company.',
+    phone: 'Enter a valid phone number.',
     email: 'Enter a valid email address.',
-    topic: 'Pick a topic.',
-    message: 'Write a few words about it.',
-    consent: 'We need your consent to get back to you.',
+    topic: 'Choose a project type.',
+    message: 'Write a few words about the project.',
+    consent: 'I need your consent to reply.',
     maxLength: 'Maximum {max} characters.',
   },
 }

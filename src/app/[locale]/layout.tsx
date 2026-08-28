@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next'
+import { Anybody, IBM_Plex_Mono, IBM_Plex_Sans } from 'next/font/google'
 import { notFound } from 'next/navigation'
 
 import { Footer } from '@/components/layout/footer'
@@ -9,26 +10,25 @@ import { buildMetadata } from '@/lib/seo/metadata'
 
 import '@/styles/globals.css'
 
-/**
- * TODO(brand): load the brand typefaces here.
- *
- *   import { Inter } from 'next/font/google'
- *
- *   const display = Inter({
- *     variable: '--font-display-family',
- *     // `latin-ext` is not optional: Polish diacritics live there.
- *     subsets: ['latin', 'latin-ext'],
- *     display: 'swap',
- *   })
- *
- * then add `display.variable` to the class list on <html>. The variable names are the
- * contract — `src/styles/base.css` maps `--font-*-family` onto `--font-brand-*`, and the
- * theme reads only those. next/font self-hosts the files, so there is no render-blocking
- * third-party request and no layout shift from a late swap.
- *
- * Until then the fallback stack renders, which is on purpose: a placeholder typeface is
- * honest, a wrong one looks like a decision.
- */
+const displayFont = Anybody({
+  variable: '--font-display-family',
+  subsets: ['latin-ext'],
+  axes: ['wdth'],
+  display: 'swap',
+})
+
+const sansFont = IBM_Plex_Sans({
+  variable: '--font-sans-family',
+  subsets: ['latin-ext'],
+  display: 'swap',
+})
+
+const monoFont = IBM_Plex_Mono({
+  variable: '--font-mono-family',
+  weight: ['400', '500'],
+  subsets: ['latin-ext'],
+  display: 'swap',
+})
 
 /** Every locale is prerendered as static HTML at build time. */
 export function generateStaticParams() {
@@ -42,9 +42,9 @@ export async function generateMetadata({ params }: LayoutProps<'/[locale]'>): Pr
   return buildMetadata({ locale })
 }
 
-/** TODO(brand): must match `--color-canvas` in theme.css and the manifest colours. */
 export const viewport: Viewport = {
-  themeColor: '#f4f4f3',
+  themeColor: '#090a09',
+  colorScheme: 'dark',
 }
 
 /**
@@ -61,9 +61,10 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
   const dict = await getDictionary()
 
   return (
-    // TODO(brand): add the next/font variables to this class list, e.g.
-    // className={cn('antialiased', display.variable, mono.variable)}
-    <html lang={localeMeta[locale].htmlLang} className="antialiased">
+    <html
+      lang={localeMeta[locale].htmlLang}
+      className={`${displayFont.variable} ${sansFont.variable} ${monoFont.variable} antialiased`}
+    >
       <body>
         <a
           href="#content"

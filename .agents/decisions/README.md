@@ -64,3 +64,4 @@ pierwszym z nich jest zwykle „Wartości brandowe w tokenach” (etap 2 bootstr
 | [0007](0007-contact-delivery.md)              | Dostarczanie zgłoszeń z formularza                        | Accepted |
 | [0008](0008-sharp-for-asset-preparation.md)   | sharp do przygotowania zdjęć                              | Accepted |
 | [0009](0009-css-reveals.md)                   | Reveal-e w CSS, Motion tylko do interakcji                | Accepted |
+| [0010](0010-brand-values-in-tokens.md)        | Wartości marki w tokenach                                 | Accepted |

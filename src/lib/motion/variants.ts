@@ -19,7 +19,7 @@ type MotionOptions = {
 const transition = (duration: number, delay = 0): Transition => ({
   duration,
   delay,
-  ease: EASE.outExpo,
+  ease: EASE.outQuint,
 })
 
 /** Fade with a short upward travel. */

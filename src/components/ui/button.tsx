@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import type { ComponentPropsWithoutRef } from 'react'
 
+import { LineIcon } from '@/components/ui/line-icon'
 import { cn } from '@/lib/utils/cn'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'invert' | 'quiet'
@@ -17,12 +18,11 @@ const BASE_CLASS =
   'hover:-translate-y-px disabled:pointer-events-none disabled:opacity-40 disabled:hover:translate-y-0'
 
 const VARIANT_CLASS: Record<ButtonVariant, string> = {
-  primary: 'bg-accent text-accent-contrast hover:bg-accent-hover',
-  /** Outline on light surfaces: the border is the full text colour, not a hairline. */
-  secondary: 'border border-content text-content hover:bg-content/5',
-  /** The same button on the dark interlude. */
-  invert:
-    'border border-line-invert-strong text-content-invert hover:border-content-invert hover:bg-content-invert/10',
+  primary: 'bg-content text-canvas hover:bg-content/90',
+  /** Text plus a quiet underline, not a rounded outline control. */
+  secondary: 'border-b border-content text-content hover:border-accent hover:text-accent',
+  /** The same editorial treatment on the optional light section. */
+  invert: 'border-b border-content-invert text-content-invert hover:border-accent',
   quiet: 'text-content-secondary hover:text-content',
 }
 
@@ -74,13 +74,23 @@ export function ButtonLink({ variant, size, fullWidth, className, ...props }: Bu
  * The small arrow that trails a CTA. Nudges 4px on the parent's hover — the button itself
  * stays put.
  */
-export function CtaArrow({ direction = 'right' }: { direction?: 'up-right' | 'right' }) {
+export function CtaArrow({ direction = 'right' }: { direction?: 'up-right' | 'right' | 'down' }) {
+  const iconName =
+    direction === 'up-right'
+      ? 'arrow-up-right'
+      : direction === 'down'
+        ? 'arrow-down'
+        : 'arrow-right'
+
   return (
     <span
       aria-hidden="true"
-      className="inline-block transition-transform duration-[var(--duration-fast)] ease-out-quart group-hover:translate-x-1"
+      className={cn(
+        'inline-flex transition-transform duration-[var(--duration-fast)] ease-out-quart',
+        direction === 'down' ? 'group-hover:translate-y-1' : 'group-hover:translate-x-1',
+      )}
     >
-      {direction === 'up-right' ? '↗' : '→'}
+      <LineIcon name={iconName} />
     </span>
   )
 }

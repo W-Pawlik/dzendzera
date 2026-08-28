@@ -9,8 +9,8 @@
  * Paths are written **without** the locale prefix; `withLocale()` adds it. Slugs follow
  * the main language (they are indexed) and are shared between locales (ADR-0003).
  *
- * TODO(brief): add the pages from the brief. Every route needs a reason — a search
- * intent or a sales purpose — not a slot in the menu.
+ * The MVP is a single homepage; detail routes can be added once stories and business facts
+ * are confirmed.
  */
 
 type Route = {

@@ -57,6 +57,6 @@ export function Field({ label, hint, error, required, className, children }: Fie
 
 /** Shared input styling. Inputs are not primitives on their own — they are always fields. */
 export const CONTROL_CLASS =
-  'w-full rounded-control border border-line bg-surface px-4 py-3 text-body text-content ' +
+  'min-h-14 w-full rounded-none border-x-0 border-t-0 border-b border-line bg-transparent px-0 py-4 text-body text-content ' +
   'transition-colors duration-[var(--duration-fast)] placeholder:text-content-ghost ' +
   'hover:border-line-strong focus:border-accent focus:outline-none aria-invalid:border-danger'

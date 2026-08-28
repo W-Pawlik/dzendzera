@@ -20,7 +20,7 @@ const valid = {
   name: 'Anna Kowalska',
   phone: '+48 601 234 567',
   email: 'anna@example.com',
-  topic: 'general',
+  topic: 'sport',
   message: 'Proszę o kontakt w sprawie wyceny.',
   consent: true,
 }
@@ -47,8 +47,12 @@ describe('contact schema — phone', () => {
     expect(schema.safeParse({ ...valid, phone }).success).toBe(true)
   })
 
-  it.each(['12345', '', 'brak', '+48 601 234 56'])('rejects %s', (phone) => {
+  it.each(['12345', 'brak', '+48 601 234 56'])('rejects %s', (phone) => {
     expect(schema.safeParse({ ...valid, phone }).success).toBe(false)
+  })
+
+  it('accepts an empty optional phone', () => {
+    expect(schema.safeParse({ ...valid, phone: '' }).success).toBe(true)
   })
 })
 
