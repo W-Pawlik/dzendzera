@@ -1,5 +1,5 @@
 import { readFile, readdir, writeFile } from 'node:fs/promises'
-import { join } from 'node:path'
+import { extname, join, sep } from 'node:path'
 
 import sharp from 'sharp'
 
@@ -10,7 +10,7 @@ import sharp from 'sharp'
  *
  * It does two things:
  *
- * 1. Re-encodes every photograph in `public/images/` to the largest size the layout can
+ * 1. Re-encodes every photograph in `public/images/` (including its category folders) to the largest size the layout can
  *    actually display, using mozjpeg. Source files usually arrive 2-4x larger than
  *    needed, and the bigger the input the longer the first (cold) optimisation of each
  *    variant takes in production.
@@ -92,8 +92,24 @@ async function blurDataUrl(inputPath) {
   return `data:image/jpeg;base64,${preview.toString('base64')}`
 }
 
+async function collectJpegs(directory, prefix = '') {
+  const entries = await readdir(directory, { withFileTypes: true })
+  const files = []
+
+  for (const entry of entries) {
+    const relativePath = join(prefix, entry.name)
+    if (entry.isDirectory()) {
+      files.push(...(await collectJpegs(join(directory, entry.name), relativePath)))
+    } else if (entry.isFile() && extname(entry.name).toLowerCase() === '.jpg') {
+      files.push(relativePath)
+    }
+  }
+
+  return files
+}
+
 async function main() {
-  const files = (await readdir(IMAGES_DIR)).filter((file) => /\.jpe?g$/i.test(file)).sort()
+  const files = (await collectJpegs(IMAGES_DIR)).sort()
 
   if (files.length === 0) {
     console.warn(`No JPEGs in ${IMAGES_DIR} — nothing to do.`)
@@ -106,7 +122,10 @@ async function main() {
 
   for (const file of files) {
     const path = join(IMAGES_DIR, file)
-    const name = file.replace(/\.jpe?g$/i, '')
+    const name = file
+      .split(sep)
+      .at(-1)
+      .replace(/\.jpe?g$/i, '')
     const target = TARGETS[name]
 
     if (!target) {
@@ -126,7 +145,7 @@ async function main() {
       console.log(`keep  ${file}  ${kb(input.byteLength)} (already close to target)`)
     }
 
-    blur[`/images/${file}`] = await blurDataUrl(path)
+    blur[`/images/${file.split(sep).join('/')}`] = await blurDataUrl(path)
   }
 
   await writeFile(BLUR_MODULE, blurModule(blur))

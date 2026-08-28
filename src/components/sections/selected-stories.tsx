@@ -9,6 +9,7 @@ import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { DURATION, EASE } from '@/lib/motion/tokens'
 import { FocusPoint } from '@/components/ui/focus-point'
 import { ImageFrame } from '@/components/ui/image-frame'
+import { SmoothScrollLink } from '@/components/ui/smooth-scroll-link'
 
 type StoryItem = {
   category: string
@@ -47,7 +48,7 @@ export function SelectedStories({ items, images, imageAlts, storyHref }: Selecte
               onPointerEnter={() => setActiveIndex(index)}
               onFocus={() => setActiveIndex(index)}
             >
-              <a
+              <SmoothScrollLink
                 href={storyHref}
                 className="grid grid-cols-[1fr_auto] items-center gap-4 py-5 md:grid-cols-[1fr_auto_auto]"
               >
@@ -65,7 +66,7 @@ export function SelectedStories({ items, images, imageAlts, storyHref }: Selecte
                   {item.category}
                 </span>
                 <span className="font-mono text-meta text-content-tertiary">{item.year}</span>
-              </a>
+              </SmoothScrollLink>
               <div className="pb-5 lg:hidden">
                 <ImageFrame image={image} alt={imageAlt} sizes="92vw" className="aspect-[3/2]" />
               </div>

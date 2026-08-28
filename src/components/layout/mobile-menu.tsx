@@ -1,10 +1,10 @@
 'use client'
 
-import Link from 'next/link'
 import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
 import { Overlay } from '@/components/ui/overlay'
+import { SmoothScrollLink } from '@/components/ui/smooth-scroll-link'
 
 type MobileMenuProps = {
   /** Copy comes in as props: a client component cannot call getDictionary(). */
@@ -41,24 +41,24 @@ export function MobileMenu({ openLabel, closeLabel, items, cta }: MobileMenuProp
             <ul className="flex flex-col gap-4">
               {items.map((item) => (
                 <li key={item.href}>
-                  <Link
+                  <SmoothScrollLink
                     href={item.href}
                     onClick={() => setOpen(false)}
                     className="font-display text-display-card text-content"
                   >
                     {item.label}
-                  </Link>
+                  </SmoothScrollLink>
                 </li>
               ))}
             </ul>
           </nav>
-          <Link
+          <SmoothScrollLink
             href={cta.href}
             onClick={() => setOpen(false)}
             className="mt-auto border-b border-content pb-3 font-display text-display-card text-content"
           >
             {cta.label}
-          </Link>
+          </SmoothScrollLink>
         </div>
       </Overlay>
     </>

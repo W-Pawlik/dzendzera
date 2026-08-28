@@ -45,7 +45,7 @@ export const PORTFOLIO_IMAGES = {
   hero: [
     {
       id: 'hero-sport',
-      src: '/images/actual-sport-04.jpg',
+      src: '/images/sport/actual-sport-04.jpg',
       width: 1170,
       height: 1463,
       category: 'sport',
@@ -54,7 +54,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'hero-motorsport',
-      src: '/images/actual-sport-02.jpg',
+      src: '/images/sport/actual-sport-02.jpg',
       width: 1170,
       height: 1462,
       category: 'sport',
@@ -63,7 +63,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'hero-wildlife',
-      src: '/images/actual-wildlife-14.jpg',
+      src: '/images/wildlife/actual-wildlife-14.jpg',
       width: 1170,
       height: 1560,
       category: 'wildlife',
@@ -74,7 +74,7 @@ export const PORTFOLIO_IMAGES = {
   performance: [
     {
       id: 'performance-wide',
-      src: '/images/actual-sport-01.jpg',
+      src: '/images/sport/actual-sport-01.jpg',
       width: 1170,
       height: 1462,
       category: 'sport',
@@ -82,7 +82,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'performance-action',
-      src: '/images/actual-sport-04.jpg',
+      src: '/images/sport/actual-sport-04.jpg',
       width: 1170,
       height: 1463,
       category: 'sport',
@@ -90,7 +90,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'performance-detail',
-      src: '/images/actual-sport-02.jpg',
+      src: '/images/sport/actual-sport-02.jpg',
       width: 1170,
       height: 1462,
       category: 'sport',
@@ -98,7 +98,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'performance-crowd',
-      src: '/images/actual-sport-03.jpg',
+      src: '/images/sport/actual-sport-03.jpg',
       width: 1170,
       height: 1462,
       category: 'sport',
@@ -106,7 +106,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'motorsport-wide',
-      src: '/images/actual-sport-05.jpg',
+      src: '/images/sport/actual-sport-05.jpg',
       width: 1170,
       height: 1463,
       category: 'sport',
@@ -114,7 +114,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'motorsport-detail',
-      src: '/images/actual-sport-06.jpg',
+      src: '/images/sport/actual-sport-06.jpg',
       width: 1170,
       height: 1463,
       category: 'sport',
@@ -122,7 +122,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'performance-team',
-      src: '/images/actual-sport-07.jpg',
+      src: '/images/sport/actual-sport-07.jpg',
       width: 1170,
       height: 1462,
       category: 'sport',
@@ -130,7 +130,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'performance-finish',
-      src: '/images/actual-sport-08.jpg',
+      src: '/images/sport/actual-sport-08.jpg',
       width: 1170,
       height: 1463,
       category: 'sport',
@@ -138,7 +138,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'performance-kick',
-      src: '/images/actual-sport-09.jpg',
+      src: '/images/sport/actual-sport-09.jpg',
       width: 1000,
       height: 1250,
       category: 'sport',
@@ -146,7 +146,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'performance-duel',
-      src: '/images/actual-sport-10.jpg',
+      src: '/images/sport/actual-sport-10.jpg',
       width: 1000,
       height: 1250,
       category: 'sport',
@@ -156,7 +156,7 @@ export const PORTFOLIO_IMAGES = {
   wildlife: [
     {
       id: 'wildlife-environment',
-      src: '/images/actual-wildlife-14.jpg',
+      src: '/images/wildlife/actual-wildlife-14.jpg',
       width: 1170,
       height: 1560,
       category: 'wildlife',
@@ -164,7 +164,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'wildlife-detail',
-      src: '/images/actual-wildlife-05.jpg',
+      src: '/images/wildlife/actual-wildlife-05.jpg',
       width: 1170,
       height: 1560,
       category: 'wildlife',
@@ -172,7 +172,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'wildlife-flight',
-      src: '/images/actual-wildlife-08.jpg',
+      src: '/images/wildlife/actual-wildlife-08.jpg',
       width: 1206,
       height: 1197,
       category: 'wildlife',
@@ -180,7 +180,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'wildlife-forest',
-      src: '/images/actual-wildlife-09.jpg',
+      src: '/images/wildlife/actual-wildlife-09.jpg',
       width: 1170,
       height: 1560,
       category: 'wildlife',
@@ -188,7 +188,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'wildlife-stillness',
-      src: '/images/actual-wildlife-06.jpg',
+      src: '/images/wildlife/actual-wildlife-06.jpg',
       width: 1206,
       height: 1206,
       category: 'wildlife',
@@ -196,7 +196,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'wildlife-space',
-      src: '/images/actual-wildlife-04.jpg',
+      src: '/images/wildlife/actual-wildlife-04.jpg',
       width: 997,
       height: 1330,
       category: 'wildlife',
@@ -204,7 +204,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'wildlife-pig',
-      src: '/images/actual-wildlife-02.jpg',
+      src: '/images/wildlife/actual-wildlife-02.jpg',
       width: 1000,
       height: 1250,
       category: 'wildlife',
@@ -212,7 +212,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'wildlife-pig-detail',
-      src: '/images/actual-wildlife-03.jpg',
+      src: '/images/wildlife/actual-wildlife-03.jpg',
       width: 1000,
       height: 1250,
       category: 'wildlife',
@@ -220,7 +220,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'wildlife-duck',
-      src: '/images/actual-wildlife-07.jpg',
+      src: '/images/wildlife/actual-wildlife-07.jpg',
       width: 1000,
       height: 1333,
       category: 'wildlife',
@@ -228,7 +228,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'wildlife-hawk',
-      src: '/images/actual-wildlife-10.jpg',
+      src: '/images/wildlife/actual-wildlife-10.jpg',
       width: 1000,
       height: 1333,
       category: 'wildlife',
@@ -238,7 +238,7 @@ export const PORTFOLIO_IMAGES = {
   transition: [
     {
       id: 'transition-parallax-background',
-      src: '/images/wildlfie_parallax_change.webp',
+      src: '/images/transition/wildlfie_parallax_change.webp',
       width: 2000,
       height: 1906,
       category: 'wildlife',
@@ -246,7 +246,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'transition-parallax-mountain',
-      src: '/images/transition-parallax-mountain.webp',
+      src: '/images/transition/transition-parallax-mountain.webp',
       width: 2000,
       height: 1906,
       category: 'wildlife',
@@ -254,7 +254,7 @@ export const PORTFOLIO_IMAGES = {
     },
     {
       id: 'transition-parallax-person',
-      src: '/images/transition-parallax-person.webp',
+      src: '/images/transition/transition-parallax-person.webp',
       width: 2000,
       height: 1906,
       category: 'wildlife',
@@ -263,7 +263,7 @@ export const PORTFOLIO_IMAGES = {
   ] satisfies ParallaxLayerImages,
   about: {
     id: 'about-field-frame',
-    src: '/images/actual-wildlife-01.jpg',
+    src: '/images/wildlife/actual-wildlife-01.jpg',
     width: 1170,
     height: 1463,
     category: 'wildlife',

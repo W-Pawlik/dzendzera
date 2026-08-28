@@ -20,6 +20,35 @@
   }
 }
 
+@utility logo-long-size {
+  width: var(--logo-long-width);
+  height: var(--logo-height);
+}
+
+@utility logo-icon-size {
+  width: var(--logo-icon-size);
+  height: var(--logo-icon-size);
+}
+
+@utility logo-link {
+  display: inline-block;
+  transition: filter var(--duration-fast) var(--ease-out-quart);
+}
+
+.logo-asset {
+  transition: filter var(--duration-fast) var(--ease-out-quart);
+}
+
+.group:hover .logo-asset-light,
+.group:focus-visible .logo-asset-light {
+  filter: var(--logo-hover-light-filter);
+}
+
+.group:hover .logo-asset-dark,
+.group:focus-visible .logo-asset-dark {
+  filter: var(--logo-hover-dark-filter);
+}
+
 /** Desktop signature sequence adapted from the supplied zoom-parallax composition. */
 @utility zoom-parallax-stage {
   min-height: var(--zoom-parallax-stage-height);

@@ -200,6 +200,13 @@
   --radius-panel: 0;
   --radius-image: 0;
 
+  /* Logo geometry and the inverse hover treatment used by the navigation mark. */
+  --logo-long-width: clamp(7.5rem, 10vw, 10rem);
+  --logo-icon-size: 2.5rem;
+  --logo-height: 1.25rem;
+  --logo-hover-light-filter: brightness(0.72);
+  --logo-hover-dark-filter: brightness(0.68);
+
   /* Primary: fast start and soft settle. No bounce or elastic motion. */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);

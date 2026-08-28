@@ -1,6 +1,6 @@
-import Link from 'next/link'
-
 import { Container } from '@/components/ui/container'
+import { Logo } from '@/components/ui/logo'
+import { SmoothScrollLink } from '@/components/ui/smooth-scroll-link'
 import { NAV_ITEM_KEYS } from '@/data/navigation'
 import { ROUTES } from '@/data/routes'
 import { hasPublishableContactDetails, siteConfig } from '@/data/site'
@@ -24,7 +24,13 @@ export async function Footer() {
       <Container>
         <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div>
-            <p className="font-display text-display-card">{siteConfig.name || 'TODO(brief)'}</p>
+            <SmoothScrollLink
+              href={withLocale(ROUTES.home, locale)}
+              aria-label={siteConfig.name}
+              className="group inline-flex"
+            >
+              <Logo />
+            </SmoothScrollLink>
             <p className="mt-3 max-w-measure text-body-sm text-content-secondary">
               {siteConfig.tagline}
             </p>
@@ -37,12 +43,12 @@ export async function Footer() {
             <ul className="mt-4 flex flex-col gap-2">
               {NAV_ITEM_KEYS.map((key) => (
                 <li key={key}>
-                  <Link
+                  <SmoothScrollLink
                     href={`${withLocale(ROUTES.home, locale)}#${key}`}
                     className="text-body text-content-secondary transition-colors duration-[var(--duration-fast)] hover:text-content"
                   >
                     {dict.nav.items[key]}
-                  </Link>
+                  </SmoothScrollLink>
                 </li>
               ))}
             </ul>

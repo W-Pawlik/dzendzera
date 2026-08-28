@@ -1,6 +1,7 @@
-import Link from 'next/link'
-
 import { Container } from '@/components/ui/container'
+import { ButtonLink, CtaArrow } from '@/components/ui/button'
+import { Logo } from '@/components/ui/logo'
+import { SmoothScrollLink } from '@/components/ui/smooth-scroll-link'
 import { NAV_ITEM_KEYS } from '@/data/navigation'
 import { ROUTES } from '@/data/routes'
 import { siteConfig } from '@/data/site'
@@ -32,34 +33,37 @@ export async function Navbar() {
     <NavbarMotion>
       <Container>
         <div className="flex h-[var(--navbar-height-scrolled)] items-center justify-between gap-6">
-          <Link
+          <SmoothScrollLink
             href={withLocale(ROUTES.home, locale)}
-            className="font-display text-body-lg tracking-tight"
+            aria-label={siteConfig.name}
+            className="group flex items-center"
           >
-            {/* TODO(brand): replace with the wordmark once the logo is delivered. */}
-            {siteConfig.name || 'TODO(brief)'}
-          </Link>
+            <Logo className="hidden sm:block" />
+            <Logo variant="icon" className="sm:hidden" />
+          </SmoothScrollLink>
 
           <nav aria-label={dict.footer.navTitle} className="hidden items-center gap-6 lg:flex">
             {items.map((item) => (
-              <Link
+              <SmoothScrollLink
                 key={item.label}
                 href={item.href}
                 className="text-button text-content-secondary transition-colors duration-[var(--duration-fast)] hover:text-content"
               >
                 {item.label}
-              </Link>
+              </SmoothScrollLink>
             ))}
           </nav>
 
           <div className="flex items-center gap-2">
             <LanguageSwitcher label={dict.common.languageSwitcher} />
-            <Link
+            <ButtonLink
               href={`${withLocale(ROUTES.home, locale)}#contact`}
-              className="hidden text-button text-content hover:text-accent md:inline-flex"
+              variant="primary"
+              size="md"
+              className="hidden md:inline-flex"
             >
-              {dict.nav.cta}
-            </Link>
+              {dict.nav.cta} <CtaArrow direction="up-right" />
+            </ButtonLink>
             <MobileMenu
               openLabel={dict.nav.openMenu}
               closeLabel={dict.nav.closeMenu}

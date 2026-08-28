@@ -1,5 +1,7 @@
 # public/images
 
+Zdjęcia są pogrupowane w podfolderach według roli: `sport/`, `wildlife/` i `transition/`.
+
 Zdjęcia i grafiki wchodzące do bundla statycznego.
 
 Zasady:

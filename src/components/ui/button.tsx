@@ -1,7 +1,8 @@
-import Link from 'next/link'
+import type Link from 'next/link'
 import type { ComponentPropsWithoutRef } from 'react'
 
 import { LineIcon } from '@/components/ui/line-icon'
+import { SmoothScrollLink } from '@/components/ui/smooth-scroll-link'
 import { cn } from '@/lib/utils/cn'
 
 export type ButtonVariant = 'primary' | 'secondary' | 'invert' | 'quiet'
@@ -67,7 +68,9 @@ type ButtonLinkProps = StyleProps & ComponentPropsWithoutRef<typeof Link>
 
 /** Navigation that looks like a button. Anchors to a section, or leaves the site. */
 export function ButtonLink({ variant, size, fullWidth, className, ...props }: ButtonLinkProps) {
-  return <Link className={buttonClass({ variant, size, fullWidth }, className)} {...props} />
+  return (
+    <SmoothScrollLink className={buttonClass({ variant, size, fullWidth }, className)} {...props} />
+  )
 }
 
 /**

@@ -16,7 +16,8 @@ i `src/i18n/dictionaries/en.ts`, w gałęzi `home`. Nagłówki mają jawny podzi
 
 - Finalne zdjęcia, logo, ceny, adres e-mail, dane kontaktowe i social media — `TODO(brief)`.
 - Nazwy przykładowych wydarzeń, lata, lokalizacje, klienci, opinie i dane EXIF nie są dopisywane.
-- Zdjęcia w `public/images/actual-*.jpg` pochodzą z dostarczonego pakietu fotografa i są
+- Zdjęcia w `public/images/sport/`, `public/images/wildlife/` i `public/images/transition/`
+  pochodzą z dostarczonego pakietu fotografa i są
   używane jako lokalne assety strony. Oryginały pozostają poza repozytorium.
 
 ## Struktura
