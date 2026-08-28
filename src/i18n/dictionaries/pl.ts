@@ -147,7 +147,8 @@ export const pl = {
         body: 'Wildlife jest drugim rytmem tej samej pracy: obserwacją, przewidywaniem zachowania i czekaniem na moment, którego nie da się wyreżyserować.',
       },
       gallery: {
-        label: 'NOTATKI Z TERENU',
+        openImage: 'Otwórz kadr',
+        closeImage: 'Zamknij kadr',
         captions: [
           'ŚRODOWISKO',
           'DETAL',

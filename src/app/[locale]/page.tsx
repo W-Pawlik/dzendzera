@@ -14,11 +14,7 @@ import {
   PerformanceStorySection,
   PerformanceTransitionSection,
 } from '@/components/sections/performance'
-import {
-  WildlifeFieldNotesSection,
-  WildlifeIntroSection,
-  WildlifeOfferSection,
-} from '@/components/sections/wildlife'
+import { WildlifeIntroSection, WildlifeOfferSection } from '@/components/sections/wildlife'
 import { getDictionary } from '@/i18n/server'
 
 /** The homepage follows the documented funnel: impact → orientation → immersion → offer → fit → contact. */
@@ -34,8 +30,11 @@ export default async function HomePage() {
       <PerformanceOfferSection copy={dict.home.performance.offer} images={dict.home.images} />
       <PerformanceStorySection copy={dict.home.performance.story} images={dict.home.images} />
       <PerformanceTransitionSection copy={dict.home.transition} images={dict.home.images} />
-      <WildlifeIntroSection copy={dict.home.wildlife.intro} images={dict.home.images} />
-      <WildlifeFieldNotesSection copy={dict.home.wildlife.gallery} images={dict.home.images} />
+      <WildlifeIntroSection
+        copy={dict.home.wildlife.intro}
+        gallery={dict.home.wildlife.gallery}
+        images={dict.home.images}
+      />
       <WildlifeOfferSection copy={dict.home.wildlife.offer} images={dict.home.images} />
       <AboutSection copy={dict.home.about} images={dict.home.images} />
       <StoriesSection copy={dict.home.stories} images={dict.home.images} />

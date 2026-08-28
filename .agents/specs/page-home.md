@@ -25,7 +25,7 @@ i `src/i18n/dictionaries/en.ts`, w gałęzi `home`. Nagłówki mają jawny podzi
 2. `Two Fields` oddziela Performance od Wildlife.
 3. Performance: intro, pozioma contact sheet, oferta, story.
 4. Przejście rytmu.
-5. Wildlife: intro, pionowa Field Notes sequence, oferta.
+5. Wildlife: intro z interaktywną galerią bento i lightboxem, oferta.
 6. About, Selected Stories, Scope / Pricing, Process.
 7. Enquiry z formularzem Server Action.
 
@@ -57,8 +57,9 @@ pozostaje w czarnej kolumnie i pokazuje całą sześciostopniową sekwencję.
 
 Przejście Performance → Wildlife nie zmienia rozmiaru żadnego zdjęcia przez `scaleX` ani `scaleY`.
 Oba kadry zajmują tę samą scenę i wykonują jedną krótką, płynną wymianę przez crossfade bez
-przesuwania zdjęć. Nie ma drugiej wymiany ani ściskania fotografii. `Field Notes` używa kontrolowanego editorial
-gridu z mniejszymi, różnymi proporcjami kadrów zamiast kolejnych zdjęć o szerokości całego ekranu.
+przesuwania zdjęć. Nie ma drugiej wymiany ani ściskania fotografii. Galeria Wildlife używa kontrolowanego editorial
+gridu bento z mniejszymi, różnymi proporcjami kadrów, umieszczonego bezpośrednio pod nagłówkiem `CZEKAJ. OBSERWUJ. REAGUJ.`. Kliknięcie otwiera wybrany kadr w lightboxie;
+zamknięcie działa przez przycisk, kliknięcie tła albo Escape, a focus wraca do wybranego zdjęcia.
 
 ## Zachowanie — mobile
 

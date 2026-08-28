@@ -149,7 +149,8 @@ export const en: Dictionary = {
         body: 'Wildlife is the second rhythm of the same practice: observation, anticipating behaviour and waiting for a moment that cannot be directed.',
       },
       gallery: {
-        label: 'FIELD NOTES',
+        openImage: 'Open frame',
+        closeImage: 'Close frame',
         captions: [
           'ENVIRONMENT',
           'DETAIL',

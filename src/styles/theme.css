@@ -148,6 +148,7 @@
   --fields-stage-height: calc(100svh - var(--fields-stage-top));
   --fields-image-height: min(68svh, 42rem);
   --fields-runway-block-height: 80svh;
+  --wildlife-lightbox-aside-width: 16rem;
   --transition-stage-height: calc(100svh - var(--navbar-height-scrolled));
   --transition-parallax-visuals-height: 120%;
   --transition-parallax-layer-top: -17.5%;

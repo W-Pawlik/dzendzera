@@ -14,6 +14,7 @@ describe('useLockBodyScroll', () => {
     renderHook(() => useLockBodyScroll(true))
 
     expect(document.body.style.overflowY).toBe('hidden')
+    expect(document.documentElement.style.overflowY).toBe('hidden')
   })
 
   /**
@@ -29,12 +30,14 @@ describe('useLockBodyScroll', () => {
 
   it('restores the inline styles it found on unmount', () => {
     document.body.style.overflowY = 'scroll'
+    document.documentElement.style.overflowY = 'auto'
     document.body.style.paddingRight = '8px'
 
     const { unmount } = renderHook(() => useLockBodyScroll(true))
     unmount()
 
     expect(document.body.style.overflowY).toBe('scroll')
+    expect(document.documentElement.style.overflowY).toBe('auto')
     expect(document.body.style.paddingRight).toBe('8px')
 
     document.body.style.overflowY = ''

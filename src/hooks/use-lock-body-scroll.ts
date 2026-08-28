@@ -19,16 +19,19 @@ export function useLockBodyScroll(locked: boolean): void {
 
     const { body, documentElement } = document
     const previousOverflowY = body.style.overflowY
+    const previousDocumentOverflowY = documentElement.style.overflowY
     const previousPaddingRight = body.style.paddingRight
     const scrollbarWidth = window.innerWidth - documentElement.clientWidth
 
     body.style.overflowY = 'hidden'
+    documentElement.style.overflowY = 'hidden'
     if (scrollbarWidth > 0) {
       body.style.paddingRight = `${scrollbarWidth}px`
     }
 
     return () => {
       body.style.overflowY = previousOverflowY
+      documentElement.style.overflowY = previousDocumentOverflowY
       body.style.paddingRight = previousPaddingRight
     }
   }, [locked])

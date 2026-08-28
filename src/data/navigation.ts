@@ -16,7 +16,6 @@ export const SECTION_IDS = {
   performanceGallery: 'performance-gallery',
   performanceStory: 'performance-story',
   wildlife: 'wildlife',
-  wildlifeGallery: 'wildlife-gallery',
   wildlifeOffer: 'wildlife-offer',
   about: 'about',
   stories: 'stories',

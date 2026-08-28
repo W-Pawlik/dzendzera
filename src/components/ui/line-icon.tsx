@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils/cn'
 
-export type LineIconName = 'sport' | 'motorsport' | 'arrow-right' | 'arrow-down' | 'arrow-up-right'
+export type LineIconName =
+  'sport' | 'motorsport' | 'arrow-right' | 'arrow-down' | 'arrow-up-right' | 'close'
 
 type LineIconProps = {
   name: LineIconName
@@ -66,6 +67,10 @@ function LineIconPath({ name }: { name: LineIconName }) {
 
   if (name === 'arrow-up-right') {
     return <path d="M3.25 12.75 12.5 3.5M6.75 3.5h5.75v5.75" {...strokeProps} />
+  }
+
+  if (name === 'close') {
+    return <path d="m4 4 8 8M12 4l-8 8" {...strokeProps} />
   }
 
   return <path d="M2.5 8h10.25M9.25 4.5 12.75 8l-3.5 3.5" {...strokeProps} />
