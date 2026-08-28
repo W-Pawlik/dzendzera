@@ -66,14 +66,12 @@ export const PROCESS_TIMELINE = {
   bodyOffset: '8px',
 } as const
 
-/** Six deliberate reading beats: three for each field, with one clean exchange between them. */
+/** Four reading states: intro and full points for each field. */
 export const FIELDS_SEQUENCE = {
-  totalSteps: 6,
-  performanceSteps: 3,
-  wildlifeStart: 4,
-  gestureLockMs: 720,
-  activationTopRatio: 0.16,
-  activationBottomRatio: 0.84,
+  totalStates: 4,
+  performanceStepsStart: 1,
+  wildlifeStart: 2,
+  wildlifeStepsStart: 3,
 } as const
 
 /** Layer travel for the immersive Performance -> Wildlife hand-off. */

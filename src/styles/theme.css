@@ -143,7 +143,11 @@
   --hero-third-right: 1vw;
   --hero-mobile-dominant-height: min(42svh, 22rem);
   --hero-to-fields-gap: clamp(5rem, 8vw, 8rem);
-  --fields-stage-height: calc(100svh - var(--navbar-height-scrolled));
+  --fields-stage-offset: clamp(1rem, 1.5vw, 2rem);
+  --fields-stage-top: calc(var(--navbar-height-scrolled) + var(--fields-stage-offset));
+  --fields-stage-height: calc(100svh - var(--fields-stage-top));
+  --fields-image-height: min(68svh, 42rem);
+  --fields-runway-block-height: 80svh;
   --transition-stage-height: calc(100svh - var(--navbar-height-scrolled));
   --transition-parallax-visuals-height: 120%;
   --transition-parallax-layer-top: -17.5%;

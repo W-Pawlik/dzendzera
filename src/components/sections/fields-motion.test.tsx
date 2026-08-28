@@ -1,5 +1,29 @@
-import { act, render, screen } from '@testing-library/react'
+import { act, render, screen, waitFor, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
+
+const gsapState = vi.hoisted(() => {
+  let onUpdate: ((trigger: { progress: number }) => void) | undefined
+
+  const gsap = {
+    context: vi.fn((callback: () => void) => {
+      callback()
+      return { revert: vi.fn() }
+    }),
+    timeline: vi.fn((options: { scrollTrigger: { onUpdate: typeof onUpdate } }) => {
+      onUpdate = options.scrollTrigger.onUpdate
+      return {}
+    }),
+  }
+
+  return {
+    loadGsap: vi.fn(() => Promise.resolve({ gsap })),
+    emit(progress: number) {
+      onUpdate?.({ progress })
+    },
+  }
+})
+
+vi.mock('@/lib/motion/gsap', () => ({ loadGsap: gsapState.loadGsap }))
 
 import type { PortfolioImage } from '@/data/portfolio'
 import { FIELDS_SEQUENCE } from '@/lib/motion/tokens'
@@ -30,12 +54,24 @@ const wildlife = {
   ...performance,
   name: 'WILDLIFE',
   descriptor: 'WILDLIFE',
+  steps: ['Light and terrain', 'Following behaviour', 'The quiet moment'],
   image: { ...image, id: 'wildlife-image', category: 'wildlife' },
   alt: 'Wildlife image',
 } as const
 
-function renderFields() {
-  return render(
+async function renderFields() {
+  vi.spyOn(window, 'matchMedia').mockImplementation((query) => ({
+    matches: query === '(min-width: 64rem)',
+    media: query,
+    onchange: null,
+    addEventListener: vi.fn(),
+    removeEventListener: vi.fn(),
+    addListener: vi.fn(),
+    removeListener: vi.fn(),
+    dispatchEvent: vi.fn(),
+  }))
+
+  render(
     <FieldsMotion
       sectionLabel="TWO RHYTHMS"
       sectionLead="The same instinct. Two rhythms."
@@ -45,63 +81,45 @@ function renderFields() {
       wildlifeImage={wildlife.image}
     />,
   )
+
+  await act(async () => {
+    await Promise.resolve()
+  })
 }
 
 describe('FieldsMotion', () => {
-  it('captures a wheel gesture from the viewport while the stage is pinned', () => {
-    renderFields()
-    const stage = screen.getByRole('group', { name: 'TWO RHYTHMS' })
+  it('maps native scroll progress to the reading states without wheel locking', async () => {
+    await renderFields()
 
-    vi.spyOn(stage, 'getBoundingClientRect').mockReturnValue({
-      top: 100,
-      right: 1024,
-      bottom: window.innerHeight,
-      left: 0,
-      width: 1024,
-      height: window.innerHeight - 100,
-      x: 0,
-      y: 100,
-      toJSON: () => ({}),
+    expect(gsapState.loadGsap).toHaveBeenCalled()
+
+    const desktopStage = within(screen.getByRole('group', { name: 'TWO RHYTHMS' }))
+    expect(desktopStage.queryByText('First step')).not.toBeInTheDocument()
+    expect(desktopStage.queryByText('Second step')).not.toBeInTheDocument()
+    expect(desktopStage.queryByText('Third step')).not.toBeInTheDocument()
+
+    act(() => gsapState.emit(0.3))
+    expect(desktopStage.getByText('First step')).toBeInTheDocument()
+    expect(desktopStage.getByText('Second step')).toBeInTheDocument()
+    expect(desktopStage.getByText('Third step')).toBeInTheDocument()
+
+    act(() => gsapState.emit(0.55))
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '2')
+
+    // A fast scroll is allowed to move directly to the next field instead of being
+    // bounced back to the section's entry position.
+    act(() => gsapState.emit(0.78))
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '3')
+    await waitFor(() => {
+      expect(desktopStage.getByText('Light and terrain')).toBeInTheDocument()
+      expect(desktopStage.getByText('Following behaviour')).toBeInTheDocument()
+      expect(desktopStage.getByText('The quiet moment')).toBeInTheDocument()
     })
 
-    const wheel = new WheelEvent('wheel', { cancelable: true, deltaY: 100 })
-    act(() => window.dispatchEvent(wheel))
-
-    expect(wheel.defaultPrevented).toBe(true)
-    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
-  })
-
-  it('releases the native wheel after the final reading beat', () => {
-    vi.useFakeTimers()
-    try {
-      renderFields()
-      const stage = screen.getByRole('group', { name: 'TWO RHYTHMS' })
-      vi.spyOn(stage, 'getBoundingClientRect').mockReturnValue({
-        top: 100,
-        right: 1024,
-        bottom: window.innerHeight,
-        left: 0,
-        width: 1024,
-        height: window.innerHeight - 100,
-        x: 0,
-        y: 100,
-        toJSON: () => ({}),
-      })
-
-      for (let step = 0; step < FIELDS_SEQUENCE.totalSteps; step += 1) {
-        const wheel = new WheelEvent('wheel', { cancelable: true, deltaY: 100 })
-        act(() => window.dispatchEvent(wheel))
-        expect(wheel.defaultPrevented).toBe(true)
-        act(() => vi.advanceTimersByTime(FIELDS_SEQUENCE.gestureLockMs))
-      }
-
-      const exitWheel = new WheelEvent('wheel', { cancelable: true, deltaY: 100 })
-      act(() => window.dispatchEvent(exitWheel))
-
-      expect(exitWheel.defaultPrevented).toBe(false)
-      expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '6')
-    } finally {
-      vi.useRealTimers()
-    }
+    act(() => gsapState.emit(1))
+    expect(screen.getByRole('progressbar')).toHaveAttribute(
+      'aria-valuenow',
+      String(FIELDS_SEQUENCE.totalStates - 1),
+    )
   })
 })
