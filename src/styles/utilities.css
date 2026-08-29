@@ -121,6 +121,11 @@
   height: var(--transition-parallax-layer-height);
 }
 
+@utility transition-parallax-mobile-layer {
+  position: absolute;
+  inset: calc(-1 * var(--transition-parallax-mobile-inset));
+}
+
 @utility transition-parallax-title-layer {
   position: absolute;
   top: 0;
@@ -184,7 +189,7 @@
 @media (max-width: 63.999rem) {
   .zoom-parallax-mobile-image[data-frame-index='1'] {
     width: 82%;
-    margin-left: auto;
+    margin-inline: auto;
     aspect-ratio: 4 / 5;
   }
 }
@@ -258,6 +263,12 @@
 @utility hero-support-in {
   animation: hero-support-in var(--duration-slow) var(--ease-out-quart) both;
   animation-delay: 1400ms;
+}
+
+@media (max-width: 63.999rem) {
+  .hero-support-in {
+    animation-delay: 240ms;
+  }
 }
 
 @keyframes hero-frame-sport-in {

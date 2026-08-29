@@ -39,7 +39,8 @@ export async function Navbar() {
             className="group flex items-center"
           >
             <Logo className="hidden sm:block" />
-            <Logo variant="icon" className="sm:hidden" />
+            {/* The supplied icon asset is still pending; keep the mobile wordmark visible. */}
+            <span className="font-display text-body text-content sm:hidden">{siteConfig.name}</span>
           </SmoothScrollLink>
 
           <nav aria-label={dict.footer.navTitle} className="hidden items-center gap-6 lg:flex">

@@ -90,10 +90,10 @@ export function PerformanceContactSheet({ copy, images, imageCopy }: Performance
           </div>
         </div>
       </div>
-      <div className="bleed no-scrollbar overflow-x-auto pb-3 lg:hidden">
-        <div className="flex w-max items-end gap-grid px-gutter">
+      <div className="relative bleed no-scrollbar touch-pan-y overflow-x-auto overscroll-x-contain pb-3 lg:hidden">
+        <div className="flex w-max snap-x snap-mandatory items-end gap-grid px-gutter pt-14">
           {images.slice(0, 3).map((image, index) => (
-            <figure key={image.id} className="w-[72vw] min-w-[18rem] shrink-0">
+            <figure key={image.id} className="w-[72vw] min-w-[18rem] shrink-0 snap-start">
               <ImageFrame
                 image={image}
                 alt={imageCopy[image.altKey]}
@@ -108,6 +108,10 @@ export function PerformanceContactSheet({ copy, images, imageCopy }: Performance
           <p className="flex w-[70vw] min-w-[20rem] shrink-0 items-center py-24 font-display text-quote text-content">
             {copy.pause[0]} {copy.pause[1]}
           </p>
+        </div>
+        <div className="absolute inset-x-gutter top-0 flex items-center gap-3 py-6 font-mono text-section-label text-content-tertiary uppercase">
+          <FocusPoint />
+          {copy.label}
         </div>
       </div>
     </>

@@ -88,7 +88,7 @@ function ProcessStep({
   return (
     <motion.li
       style={{ opacity }}
-      className="relative border-b border-line-invert-strong py-6 pl-7 md:border-r md:border-b-0 md:py-7 md:pl-5 md:first:border-l"
+      className="relative border-b border-line-invert-strong py-6 pl-7 last:border-b-0 md:border-r md:border-b-0 md:py-7 md:pl-5 md:first:border-l"
     >
       <motion.h3 style={{ y }} className="font-display text-display-card text-content-invert">
         {step.title}

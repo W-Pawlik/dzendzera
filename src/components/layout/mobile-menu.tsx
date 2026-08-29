@@ -3,6 +3,7 @@
 import { useState } from 'react'
 
 import { Button } from '@/components/ui/button'
+import { LineIcon } from '@/components/ui/line-icon'
 import { Overlay } from '@/components/ui/overlay'
 import { SmoothScrollLink } from '@/components/ui/smooth-scroll-link'
 
@@ -27,8 +28,14 @@ export function MobileMenu({ openLabel, closeLabel, items, cta }: MobileMenuProp
 
   return (
     <>
-      <Button variant="quiet" onClick={() => setOpen(true)} className="lg:hidden">
-        {openLabel}
+      <Button
+        variant="quiet"
+        aria-label={openLabel}
+        aria-expanded={open}
+        onClick={() => setOpen(true)}
+        className="h-12 w-12 p-0 lg:hidden"
+      >
+        <LineIcon name="menu" className="size-5" />
       </Button>
 
       <Overlay open={open} onClose={() => setOpen(false)} label={openLabel}>

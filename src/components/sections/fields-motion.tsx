@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from 'motion/react'
 import { useEffect, useRef, useState } from 'react'
 
+import { RevealGroup, RevealItem } from '@/components/motion/reveal'
 import { FieldPanel, type FieldPanelProps } from '@/components/sections/field-panel'
 import { FocusPoint } from '@/components/ui/focus-point'
 import { ImageFrame } from '@/components/ui/image-frame'
@@ -203,14 +204,18 @@ export function FieldsMotion({
         </div>
       </div>
 
-      <div className={`grid gap-16 ${reduceMotion ? 'lg:grid' : 'lg:hidden'}`}>
-        <div>
+      <RevealGroup className={`grid gap-16 ${reduceMotion ? 'lg:grid' : 'lg:hidden'}`}>
+        <RevealItem index={0}>
           <SectionLabel>{sectionLabel}</SectionLabel>
           <p className="mt-7 max-w-measure font-display text-quote text-content">{sectionLead}</p>
-        </div>
-        <FieldPanel {...performance} />
-        <FieldPanel {...wildlife} />
-      </div>
+        </RevealItem>
+        <RevealItem index={1}>
+          <FieldPanel {...performance} />
+        </RevealItem>
+        <RevealItem index={2}>
+          <FieldPanel {...wildlife} />
+        </RevealItem>
+      </RevealGroup>
     </>
   )
 }

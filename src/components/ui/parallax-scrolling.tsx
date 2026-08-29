@@ -1,13 +1,14 @@
 'use client'
 
 import Image from 'next/image'
+import { motion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { useEffect, useRef } from 'react'
 
 import type { ParallaxLayerImages, PortfolioImage } from '@/data/portfolio'
 import { useIsDesktop } from '@/hooks/use-media-query'
 import { useReducedMotion } from '@/hooks/use-reduced-motion'
 import { loadGsap } from '@/lib/motion/gsap'
-import { TRANSITION_PARALLAX } from '@/lib/motion/tokens'
+import { PARALLAX_RANGE, TRANSITION_PARALLAX } from '@/lib/motion/tokens'
 
 type ParallaxScrollingProps = {
   layers: ParallaxLayerImages
@@ -95,12 +96,71 @@ export function ParallaxScrolling({ layers, alt, statement }: ParallaxScrollingP
         />
       </div>
 
-      <div
-        className={`relative h-[var(--transition-parallax-static-height)] overflow-hidden bg-canvas-deep ${reduceMotion ? 'lg:block' : 'lg:hidden'}`}
-      >
-        <StaticScene layers={layers} alt={alt} statement={statement} />
+      <div className={reduceMotion ? 'lg:block' : 'lg:hidden'}>
+        <MobileParallaxScene
+          layers={layers}
+          alt={alt}
+          statement={statement}
+          reduceMotion={reduceMotion}
+        />
       </div>
     </>
+  )
+}
+
+function MobileParallaxScene({
+  layers,
+  alt,
+  statement,
+  reduceMotion,
+}: {
+  layers: ParallaxLayerImages
+  alt: string
+  statement: readonly string[]
+  reduceMotion: boolean
+}) {
+  const rootRef = useRef<HTMLDivElement>(null)
+  const { scrollYProgress } = useScroll({
+    target: rootRef,
+    offset: ['start end', 'end start'],
+  })
+  const animate = !reduceMotion
+  const backgroundY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    animate ? [-PARALLAX_RANGE * 0.3, PARALLAX_RANGE * 0.3] : [0, 0],
+  )
+  const mountainY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    animate ? [-PARALLAX_RANGE * 0.45, PARALLAX_RANGE * 0.45] : [0, 0],
+  )
+  const statementY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    animate ? [-PARALLAX_RANGE * 0.15, PARALLAX_RANGE * 0.15] : [0, 0],
+  )
+  const personY = useTransform(
+    scrollYProgress,
+    [0, 1],
+    animate ? [-PARALLAX_RANGE * 0.6, PARALLAX_RANGE * 0.6] : [0, 0],
+  )
+
+  return (
+    <div
+      ref={rootRef}
+      className="relative h-[var(--transition-parallax-static-height)] overflow-hidden bg-canvas-deep"
+    >
+      <StaticScene
+        layers={layers}
+        alt={alt}
+        statement={statement}
+        backgroundY={backgroundY}
+        mountainY={mountainY}
+        statementY={statementY}
+        personY={personY}
+      />
+    </div>
   )
 }
 
@@ -130,33 +190,50 @@ function StaticScene({
   layers,
   alt,
   statement,
+  backgroundY,
+  mountainY,
+  statementY,
+  personY,
 }: {
   layers: ParallaxLayerImages
   alt: string
   statement: readonly string[]
+  backgroundY: MotionValue<number>
+  mountainY: MotionValue<number>
+  statementY: MotionValue<number>
+  personY: MotionValue<number>
 }) {
   return (
     <>
-      <Image src={layers[0].src} alt={alt} fill sizes="100vw" className="object-cover" />
-      <Image
-        src={layers[1].src}
-        alt=""
-        aria-hidden="true"
-        fill
-        sizes="100vw"
-        className="object-cover"
-      />
-      <div className="absolute inset-0 z-10 flex items-center justify-center px-gutter">
+      <motion.div style={{ y: backgroundY }} className="transition-parallax-mobile-layer">
+        <Image src={layers[0].src} alt={alt} fill sizes="100vw" className="object-cover" />
+      </motion.div>
+      <motion.div style={{ y: mountainY }} className="transition-parallax-mobile-layer">
+        <Image
+          src={layers[1].src}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+      </motion.div>
+      <motion.div
+        style={{ y: statementY }}
+        className="absolute inset-0 z-10 flex items-center justify-center px-gutter"
+      >
         <TransitionStatement statement={statement} size="mobile" />
-      </div>
-      <Image
-        src={layers[2].src}
-        alt=""
-        aria-hidden="true"
-        fill
-        sizes="100vw"
-        className="z-20 object-cover"
-      />
+      </motion.div>
+      <motion.div style={{ y: personY }} className="transition-parallax-mobile-layer z-20">
+        <Image
+          src={layers[2].src}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+      </motion.div>
       <div aria-hidden="true" className="transition-parallax-fade" />
     </>
   )

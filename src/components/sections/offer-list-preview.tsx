@@ -121,9 +121,9 @@ export function OfferListPreview({
                   event.preventDefault()
                   setOpenIndex(index)
                 }}
-                className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-start gap-5 marker:hidden md:grid-cols-12 md:gap-grid"
+                className="grid min-w-0 cursor-pointer list-none grid-cols-1 items-start gap-3 marker:hidden md:grid-cols-12 md:gap-grid"
               >
-                <span className="md:col-span-8 md:col-start-1">
+                <span className="min-w-0 md:col-span-8 md:col-start-1">
                   <span className="flex items-center gap-3 font-display text-display-project transition-transform duration-[var(--duration-fast)] group-focus-within:translate-x-2 group-hover:translate-x-2">
                     <FocusPoint
                       className={
@@ -138,7 +138,7 @@ export function OfferListPreview({
                     {row.meta}
                   </span>
                 </span>
-                <span className="text-right font-mono text-meta text-content-invert-secondary transition-transform duration-[var(--duration-fast)] group-focus-within:-translate-x-1 group-hover:-translate-x-1 md:col-span-3 md:col-start-10">
+                <span className="max-w-full text-left font-mono text-meta break-words text-content-invert-secondary transition-transform duration-[var(--duration-fast)] group-focus-within:-translate-x-1 group-hover:-translate-x-1 md:col-span-3 md:col-start-10 md:text-right">
                   {row.price}
                 </span>
               </summary>

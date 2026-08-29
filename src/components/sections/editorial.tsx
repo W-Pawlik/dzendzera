@@ -82,11 +82,11 @@ export function PricingSection({ copy }: { copy: Dictionary['home']['pricing'] }
         <div className="mt-16 border-t border-line">
           {copy.rows.map((row) => (
             <details key={row.title} className="group border-b border-line py-5">
-              <summary className="grid cursor-pointer list-none grid-cols-[1fr_auto] items-center gap-4 marker:hidden md:grid-cols-12 md:gap-grid">
-                <span className="font-display text-display-card md:col-span-8 md:col-start-1">
+              <summary className="grid min-w-0 cursor-pointer list-none grid-cols-1 items-start gap-2 marker:hidden md:grid-cols-12 md:items-center md:gap-grid">
+                <span className="min-w-0 font-display text-display-card md:col-span-8 md:col-start-1">
                   {row.title}
                 </span>
-                <span className="text-right font-mono text-meta text-content-secondary">
+                <span className="max-w-full text-left font-mono text-meta break-words text-content-secondary md:text-right">
                   {row.value}
                 </span>
               </summary>

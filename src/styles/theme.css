@@ -157,6 +157,7 @@
   --transition-parallax-fade-height: 20%;
   --transition-parallax-tail-height: 20svh;
   --transition-parallax-static-height: min(72svh, 44rem);
+  --transition-parallax-mobile-inset: 8%;
   --transition-parallax-fade: linear-gradient(
     to top,
     var(--color-canvas-deep) 0%,
@@ -226,6 +227,7 @@
     --text-body-lg: clamp(1.375rem, 6vw, 1.625rem);
     --text-body: 1rem;
     --text-body-sm: 1rem;
+    --hero-mobile-dominant-height: min(34svh, 17rem);
     --spacing-section-xl: clamp(8.75rem, 38vw, 10rem);
     --spacing-section-lg: clamp(8rem, 34vw, 9rem);
     --spacing-section: clamp(7rem, 30vw, 8rem);
