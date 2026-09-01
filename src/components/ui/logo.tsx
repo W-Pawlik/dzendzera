@@ -27,7 +27,10 @@ export function Logo({ variant = 'long', tone = 'light', className, ...props }: 
         alt={siteConfig.name}
         fill
         sizes={variant === 'long' ? '9rem' : '2.5rem'}
-        className={cn('logo-asset', tone === 'light' ? 'logo-asset-light' : 'logo-asset-dark')}
+        className={cn(
+          'logo-asset object-cover',
+          tone === 'light' ? 'logo-asset-light' : 'logo-asset-dark',
+        )}
       />
     </span>
   )

@@ -204,7 +204,7 @@
   /* Logo geometry and the inverse hover treatment used by the navigation mark. */
   --logo-long-width: clamp(7.5rem, 10vw, 10rem);
   --logo-icon-size: 2.5rem;
-  --logo-height: 1.25rem;
+  --logo-height: 2.1rem;
   --logo-hover-light-filter: brightness(0.72);
   --logo-hover-dark-filter: brightness(0.68);
 

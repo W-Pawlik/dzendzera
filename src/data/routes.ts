@@ -7,7 +7,8 @@
  * See ADR-0006 and .agents/checklists/new-route.md.
  *
  * Paths are written **without** the locale prefix; `withLocale()` adds it. Slugs follow
- * the main language (they are indexed) and are shared between locales (ADR-0003).
+ * the main language (they are indexed). These routes currently have no translated
+ * path segment beyond the locale prefix.
  *
  * The MVP is a single homepage; detail routes can be added once stories and business facts
  * are confirmed.

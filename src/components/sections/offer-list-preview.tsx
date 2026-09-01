@@ -31,9 +31,8 @@ type OfferListPreviewProps = {
 }
 
 /**
- * Offer rows stay useful without hover. On a fine pointer, the active row reveals the
- * matching photograph beside the cursor; keyboard focus anchors the same preview to the
- * row, and small screens keep the photograph inside the opened details.
+ * On a fine pointer, the active row reveals the matching photograph beside the cursor.
+ * Clicking or focusing a row opens the full offer details in the shared side panel.
  */
 export function OfferListPreview({
   rows,
@@ -48,7 +47,6 @@ export function OfferListPreview({
   const hasFinePointer = useHasFinePointer()
   const reduceMotion = useReducedMotion()
   const previewEnabled = hasFinePointer && !reduceMotion
-  const drawerEnabled = hasFinePointer
   const listRef = useRef<HTMLDivElement>(null)
   const pointerX = useMotionValue(0)
   const pointerY = useMotionValue(0)
@@ -89,6 +87,8 @@ export function OfferListPreview({
 
   const activeImage = activeIndex === null ? null : images[activeIndex % images.length]
   const drawerRow = openIndex === null ? null : rows[openIndex]
+  const drawerImage = openIndex === null ? null : images[openIndex % images.length]
+  const drawerImageAlt = openIndex === null ? '' : (imageAlts[openIndex % imageAlts.length] ?? '')
   const closeDrawer = useCallback(() => setOpenIndex(null), [])
 
   return (
@@ -101,13 +101,10 @@ export function OfferListPreview({
         onPointerLeave={() => setActiveIndex(null)}
       >
         {rows.map((row, index) => {
-          const image = images[index % images.length]!
-          const imageAlt = imageAlts[index % imageAlts.length] ?? ''
-
           return (
-            <details
+            <div
               key={row.title}
-              className="group border-b border-line-invert-strong py-6 open:bg-content-invert/5 md:py-8"
+              className="group border-b border-line-invert-strong py-6 md:py-8"
               onPointerEnter={() => setActiveIndex(index)}
               onFocus={(event) => {
                 setActiveIndex(index)
@@ -115,13 +112,10 @@ export function OfferListPreview({
               }}
               onBlur={() => setActiveIndex(null)}
             >
-              <summary
-                onClick={(event) => {
-                  if (!drawerEnabled) return
-                  event.preventDefault()
-                  setOpenIndex(index)
-                }}
-                className="grid min-w-0 cursor-pointer list-none grid-cols-1 items-start gap-3 marker:hidden md:grid-cols-12 md:gap-grid"
+              <button
+                type="button"
+                onClick={() => setOpenIndex(index)}
+                className="grid w-full min-w-0 cursor-pointer grid-cols-1 items-start gap-3 text-left md:grid-cols-12 md:gap-grid"
               >
                 <span className="min-w-0 md:col-span-8 md:col-start-1">
                   <span className="flex items-center gap-3 font-display text-display-project transition-transform duration-[var(--duration-fast)] group-focus-within:translate-x-2 group-hover:translate-x-2">
@@ -141,31 +135,8 @@ export function OfferListPreview({
                 <span className="max-w-full text-left font-mono text-meta break-words text-content-invert-secondary transition-transform duration-[var(--duration-fast)] group-focus-within:-translate-x-1 group-hover:-translate-x-1 md:col-span-3 md:col-start-10 md:text-right">
                   {row.price}
                 </span>
-              </summary>
-              <div className="mt-6 grid gap-5 pl-8 md:grid-cols-12 md:gap-grid md:pl-0">
-                <div className="relative aspect-video overflow-hidden md:hidden">
-                  <Image
-                    src={image.src}
-                    alt={imageAlt}
-                    fill
-                    sizes="100vw"
-                    {...blurProps(image.src)}
-                    className="object-cover"
-                  />
-                </div>
-                <p className="max-w-measure text-body text-content-invert-secondary md:col-span-7 md:col-start-2">
-                  {row.body}
-                </p>
-                <ButtonLink
-                  href={contactHref}
-                  variant="invert"
-                  className="md:col-span-3 md:col-start-10 md:justify-self-end"
-                >
-                  {row.cta}
-                  <CtaArrow />
-                </ButtonLink>
-              </div>
-            </details>
+              </button>
+            </div>
           )
         })}
       </div>
@@ -193,7 +164,7 @@ export function OfferListPreview({
           )}
         </AnimatePresence>
       )}
-      {drawerRow && (
+      {drawerRow && drawerImage && (
         <Overlay
           open
           onClose={closeDrawer}
@@ -210,6 +181,16 @@ export function OfferListPreview({
               </Button>
             </div>
             <div className="flex flex-1 flex-col justify-center py-16">
+              <div className="relative mb-8 aspect-[3/2] overflow-hidden">
+                <Image
+                  src={drawerImage.src}
+                  alt={drawerImageAlt}
+                  fill
+                  sizes="(min-width: 64rem) 50vw, 100vw"
+                  {...blurProps(drawerImage.src)}
+                  className="object-cover"
+                />
+              </div>
               <FocusPoint />
               <h2 className="mt-6 max-w-measure font-display text-display-project">
                 {drawerRow.title}

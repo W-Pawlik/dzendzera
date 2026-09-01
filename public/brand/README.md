@@ -1,8 +1,7 @@
 # Logo assets
 
-Add the four supplied SVG files here without editing their artwork:
+Supplied SVG files, kept without editing their artwork:
 
-- `logo-long-black.svg`
-- `logo-long-white.svg`
-- `logo-icon-black.svg`
-- `logo-icon-white.svg`
+- `logo_long.svg` - long wordmark
+- `logo_short.svg` - short symbol
+
