@@ -1,31 +1,13 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
-import { defaultLocale, isLocale, locales } from '@/i18n/config'
+import { defaultLocale, locales } from '@/i18n/config'
 
 /**
- * Every route lives under `/[locale]`, so a request without a locale prefix has to be
- * redirected to one.
- *
- * The locale is picked from `Accept-Language`, with the home market as the fallback: a
- * local business serves a specific place, so a visitor with no stated preference gets
- * the main language. No negotiation library — with a couple of locales a prefix scan is
- * enough and keeps the proxy dependency-free (it may run at the edge, where shared
- * modules are a liability).
+ * Polish is the primary market. The language switcher provides an explicit path to the
+ * English version, so an unprefixed URL always resolves to Polish instead of guessing
+ * from browser preferences.
  */
-export function pickLocale(header: string | null) {
-  if (!header) return defaultLocale
-
-  // "en-GB,en;q=0.9,pl;q=0.8" -> ["en-gb", "en", "pl"], already in priority order.
-  const requested = header
-    .split(',')
-    .map((part) => part.split(';')[0]?.trim().toLowerCase())
-    .filter((tag): tag is string => Boolean(tag))
-
-  for (const tag of requested) {
-    const base = tag.split('-')[0]
-    if (isLocale(base)) return base
-  }
-
+export function pickLocale(_header: string | null) {
   return defaultLocale
 }
 
@@ -37,16 +19,10 @@ export function proxy(request: NextRequest) {
   )
   if (hasLocale) return
 
-  const locale = pickLocale(request.headers.get('accept-language'))
   const url = request.nextUrl.clone()
-  url.pathname = pathname === '/' ? `/${locale}` : `/${locale}${pathname}`
+  url.pathname = pathname === '/' ? `/${defaultLocale}` : `/${defaultLocale}${pathname}`
 
-  const response = NextResponse.redirect(url)
-  // The target depends on Accept-Language, so any shared cache has to key on it.
-  // Without this a cached "/" -> "/pl" is served to an English visitor and vice versa.
-  response.headers.set('Vary', 'Accept-Language')
-
-  return response
+  return NextResponse.redirect(url)
 }
 
 export const config = {

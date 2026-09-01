@@ -9,9 +9,8 @@ import { locales, withLocale } from '@/i18n/config'
  * `alternates.languages`, so search engines treat them as translations rather than
  * duplicates.
  *
- * The alternates mirror `buildMetadata()` on purpose — including `x-default` for the
- * unprefixed path, which negotiates the locale in the proxy. hreflang stated in the
- * sitemap and in the page must agree; disagreeing sets make both untrustworthy.
+ * The alternates mirror `buildMetadata()` on purpose. The unprefixed path redirects
+ * to Polish, so x-default uses the canonical Polish URL.
  *
  * No `lastModified`: it would have to come from the build clock, which would claim the
  * content changed on every deploy. It belongs here once there is real per-page content
@@ -26,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...Object.fromEntries(
         locales.map((locale) => [locale, `${siteUrl}${withLocale(route.path, locale)}`]),
       ),
-      'x-default': `${siteUrl}${route.path === '/' ? '' : route.path}`,
+      'x-default': `${siteUrl}${withLocale(route.path, 'pl')}`,
     }
 
     return locales.map((locale) => ({

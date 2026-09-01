@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import { siteConfig, siteUrl } from '@/data/site'
-import { locales, openGraphLocale, type Locale } from '@/i18n/config'
+import { defaultLocale, locales, openGraphLocale, type Locale } from '@/i18n/config'
 import { dictionaryFor } from '@/i18n/dictionaries'
 
 type BuildMetadataOptions = {
@@ -58,10 +58,9 @@ export function buildMetadata({
         ...Object.fromEntries(
           locales.map((entry) => [entry, path === '/' ? `/${entry}` : `/${entry}${path}`]),
         ),
-        // The unprefixed path negotiates the locale from Accept-Language in the proxy,
-        // which is exactly what x-default describes: the URL aimed at no single
-        // language. Without it there is no signal for visitors outside our locales.
-        'x-default': path,
+        // The unprefixed path redirects to Polish, so x-default uses the canonical
+        // Polish URL rather than a non-canonical redirect.
+        'x-default': path === '/' ? `/${defaultLocale}` : `/${defaultLocale}${path}`,
       },
     },
     openGraph: {

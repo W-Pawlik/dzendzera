@@ -6,30 +6,16 @@ import { defaultLocale } from '@/i18n/config'
 import { pickLocale, proxy } from './proxy'
 
 describe('pickLocale', () => {
-  it('falls back to the default when the header is absent', () => {
+  it('always uses the primary market language', () => {
     expect(pickLocale(null)).toBe(defaultLocale)
-  })
-
-  it('takes the first supported language in preference order', () => {
-    expect(pickLocale('en-GB,en;q=0.9,pl;q=0.8')).toBe('en')
-  })
-
-  it('matches on the base tag, not the region', () => {
-    expect(pickLocale('pl-PL')).toBe('pl')
-  })
-
-  it('skips unsupported languages', () => {
-    expect(pickLocale('de-DE,de;q=0.9,pl;q=0.5')).toBe('pl')
-  })
-
-  it('falls back when nothing is supported', () => {
+    expect(pickLocale('en-GB,en;q=0.9')).toBe(defaultLocale)
     expect(pickLocale('de,fr')).toBe(defaultLocale)
   })
 })
 
-/** Minimal stand-in: the proxy only touches `nextUrl` and one header. */
+/* Minimal stand-in: the proxy only touches nextUrl. */
 function requestFor(pathname: string, acceptLanguage?: string): NextRequest {
-  const url = new URL(`https://example.com${pathname}`)
+  const url = new URL('https://example.com' + pathname)
 
   return {
     nextUrl: { pathname, clone: () => new URL(url) },
@@ -42,26 +28,16 @@ describe('proxy', () => {
     expect(proxy(requestFor('/pl/kontakt'))).toBeUndefined()
   })
 
-  it('redirects the root to the negotiated locale', () => {
+  it('redirects the root to the primary locale', () => {
     const response = proxy(requestFor('/', 'en'))
 
-    expect(response?.headers.get('location')).toBe('https://example.com/en')
+    expect(response?.headers.get('location')).toBe('https://example.com/pl')
   })
 
   it('keeps the rest of the path when prefixing', () => {
-    const response = proxy(requestFor('/kontakt', 'pl'))
+    const response = proxy(requestFor('/kontakt', 'en'))
 
     expect(response?.headers.get('location')).toBe('https://example.com/pl/kontakt')
-  })
-
-  /**
-   * Guard: the response depends on a request header, so a shared cache must key on it.
-   * Without `Vary` a cached redirect sends every later visitor to the same language.
-   */
-  it('declares Vary: Accept-Language', () => {
-    const response = proxy(requestFor('/', 'en'))
-
-    expect(response?.headers.get('vary')).toBe('Accept-Language')
   })
 
   it('does not treat a path that merely starts with the locale letters as prefixed', () => {
