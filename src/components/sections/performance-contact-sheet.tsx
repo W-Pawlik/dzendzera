@@ -90,28 +90,30 @@ export function PerformanceContactSheet({ copy, images, imageCopy }: Performance
           </div>
         </div>
       </div>
-      <div className="relative bleed no-scrollbar touch-pan-y overflow-x-auto overscroll-x-contain pb-3 lg:hidden">
-        <div className="flex w-max snap-x snap-mandatory items-end gap-grid px-gutter pt-14">
-          {images.slice(0, 3).map((image, index) => (
-            <figure key={image.id} className="w-[72vw] min-w-[18rem] shrink-0 snap-start">
-              <ImageFrame
-                image={image}
-                alt={imageCopy[image.altKey]}
-                sizes="88vw"
-                className={index === 1 ? 'aspect-[4/5]' : 'aspect-[3/2]'}
-              />
-              <figcaption className="mt-3 flex justify-between font-mono text-meta text-content-tertiary uppercase">
-                <span>{image.category}</span>
-              </figcaption>
-            </figure>
-          ))}
-          <p className="flex w-[70vw] min-w-[20rem] shrink-0 items-center py-24 font-display text-quote text-content">
-            {copy.pause[0]} {copy.pause[1]}
-          </p>
-        </div>
-        <div className="absolute inset-x-gutter top-0 flex items-center gap-3 py-6 font-mono text-section-label text-content-tertiary uppercase">
+      <div className="relative bleed pb-3 lg:hidden">
+        <div className="pointer-events-none absolute inset-x-gutter top-0 z-10 flex items-center gap-3 py-6 font-mono text-section-label text-content-tertiary uppercase">
           <FocusPoint />
           {copy.label}
+        </div>
+        <div className="no-scrollbar touch-pan-x overflow-x-auto overscroll-x-contain">
+          <div className="flex w-max snap-x snap-mandatory items-end gap-grid px-gutter pt-14">
+            {images.map((image, index) => (
+              <figure key={image.id} className="w-[72vw] min-w-[18rem] shrink-0 snap-start">
+                <ImageFrame
+                  image={image}
+                  alt={imageCopy[image.altKey]}
+                  sizes="88vw"
+                  className={index === 1 ? 'aspect-[4/5]' : 'aspect-[3/2]'}
+                />
+                <figcaption className="mt-3 flex justify-between font-mono text-meta text-content-tertiary uppercase">
+                  <span>{image.category}</span>
+                </figcaption>
+              </figure>
+            ))}
+            <p className="flex w-[70vw] min-w-[20rem] shrink-0 items-center py-24 font-display text-quote text-content">
+              {copy.pause[0]} {copy.pause[1]}
+            </p>
+          </div>
         </div>
       </div>
     </>

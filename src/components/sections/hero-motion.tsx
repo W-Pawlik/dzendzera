@@ -34,7 +34,38 @@ export function HeroMotion({ copy, images }: { copy: HeroCopy; images: ImageCopy
             </h1>
           </div>
 
-          <div className="pointer-events-none relative order-2 h-[calc(var(--hero-mobile-dominant-height)+var(--spacing-section-tight))] lg:absolute lg:inset-0 lg:h-auto">
+          <div className="relative order-2 h-[min(130vw,32rem)] lg:hidden">
+            <div className="absolute top-0 left-0 z-10 aspect-[4/5] w-[74%]">
+              <ImageFrame
+                image={sport}
+                alt={images.heroSportAlt}
+                priority
+                sizes="74vw"
+                className="size-full hero-frame-sport"
+                imageClassName="hero-image-in"
+              />
+            </div>
+            <div className="absolute top-[7%] right-[1%] z-20 aspect-[4/5] w-[37%]">
+              <ImageFrame
+                image={motorsport}
+                alt={images.heroMotorsportAlt}
+                sizes="37vw"
+                className="size-full hero-frame-motorsport"
+                imageClassName="hero-image-in"
+              />
+            </div>
+            <div className="absolute right-[12%] bottom-[3%] z-20 aspect-[3/4] w-[40%]">
+              <ImageFrame
+                image={wildlife}
+                alt={images.heroWildlifeAlt}
+                sizes="40vw"
+                className="size-full hero-frame-wildlife"
+                imageClassName="hero-image-in"
+              />
+            </div>
+          </div>
+
+          <div className="pointer-events-none relative order-2 hidden h-[calc(var(--hero-mobile-dominant-height)+var(--spacing-section-tight))] lg:absolute lg:inset-0 lg:block lg:h-auto">
             <div className="absolute top-0 left-0 h-[var(--hero-mobile-dominant-height)] w-full lg:top-[var(--hero-dominant-top)] lg:right-[var(--hero-dominant-right)] lg:left-auto lg:h-[var(--hero-dominant-height)] lg:w-[var(--hero-dominant-width)]">
               <ImageFrame
                 image={sport}

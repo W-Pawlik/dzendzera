@@ -6,6 +6,10 @@ import { PerformanceContactSheet } from '@/components/sections/performance-conta
 import { PerformanceStoryStack } from '@/components/sections/performance-story-stack'
 import { Container } from '@/components/ui/container'
 import { ImageFrame } from '@/components/ui/image-frame'
+import {
+  InteractiveBentoGallery,
+  type BentoGalleryItem,
+} from '@/components/ui/interactive-bento-gallery'
 import { LineIcon, type LineIconName } from '@/components/ui/line-icon'
 import { Section } from '@/components/ui/section'
 import { SectionHeader } from '@/components/ui/section-header'
@@ -126,6 +130,15 @@ export function PerformanceStorySection({
   copy: PerformanceCopy['story']
   images: Dictionary['home']['images']
 }) {
+  const galleryItems: BentoGalleryItem[] = PORTFOLIO_IMAGES.performance
+    .slice(0, 7)
+    .map((image, index) => ({
+      id: image.id,
+      image,
+      alt: images[image.altKey],
+      label: copy.gallery.captions[index] ?? image.category.toUpperCase(),
+    }))
+
   return (
     <Section id={SECTION_IDS.performanceStory} spacing="large">
       <Container>
@@ -134,10 +147,22 @@ export function PerformanceStorySection({
         </div>
       </Container>
       <div className="mt-16 lg:mt-24">
-        <PerformanceStoryStack
-          images={PORTFOLIO_IMAGES.performance}
-          alts={PORTFOLIO_IMAGES.performance.map((image) => images[image.altKey])}
-        />
+        <div className="hidden lg:block">
+          <PerformanceStoryStack
+            images={PORTFOLIO_IMAGES.performance}
+            alts={PORTFOLIO_IMAGES.performance.map((image) => images[image.altKey])}
+          />
+        </div>
+        <div className="lg:hidden">
+          <Container>
+            <InteractiveBentoGallery
+              items={galleryItems}
+              dialogLabel={copy.title}
+              openLabel={copy.gallery.openImage}
+              closeLabel={copy.gallery.closeImage}
+            />
+          </Container>
+        </div>
       </div>
       <Container>
         <div className="mt-16 grid grid-cols-1 gap-8 border-t border-line pt-8 lg:mt-24 lg:grid-cols-12 lg:gap-grid">

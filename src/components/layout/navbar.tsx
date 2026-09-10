@@ -55,7 +55,7 @@ export async function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <LanguageSwitcher label={dict.common.languageSwitcher} />
+            <LanguageSwitcher label={dict.common.languageSwitcher} className="hidden sm:flex" />
             <ButtonLink
               href={`${withLocale(ROUTES.home, locale)}#contact`}
               variant="primary"
@@ -69,6 +69,7 @@ export async function Navbar() {
               closeLabel={dict.nav.closeMenu}
               items={items}
               cta={{ href: `${withLocale(ROUTES.home, locale)}#contact`, label: dict.nav.cta }}
+              languageLabel={dict.common.languageSwitcher}
             />
           </div>
         </div>

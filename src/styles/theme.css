@@ -228,6 +228,7 @@
     --text-body: 1rem;
     --text-body-sm: 1rem;
     --hero-mobile-dominant-height: min(34svh, 17rem);
+    --logo-icon-size: 3rem;
     --spacing-section-xl: clamp(8.75rem, 38vw, 10rem);
     --spacing-section-lg: clamp(8rem, 34vw, 9rem);
     --spacing-section: clamp(7rem, 30vw, 8rem);

@@ -136,6 +136,11 @@ export const pl = {
         title: 'Jedno wydarzenie. Jeden rytm.',
         lead: 'Nie tylko najważniejsza akcja, ale wszystko, co wydarzyło się pomiędzy.',
         cta: 'Zobacz całą historię',
+        gallery: {
+          openImage: 'Otwórz kadr',
+          closeImage: 'Zamknij kadr',
+          captions: ['AKCJA', 'RUCH', 'DETAL', 'EMOCJE', 'ZESPÓŁ', 'MOMENT', 'RYWALIZACJA'],
+        },
       },
     },
     transition: { statement: ['Po ruchu przychodzi cisza.', 'Ten sam instynkt zostaje.'] },

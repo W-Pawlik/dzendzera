@@ -138,6 +138,11 @@ export const en: Dictionary = {
         title: 'One event. One rhythm.',
         lead: 'Not only the defining action, but everything that happened between it.',
         cta: 'See the full story',
+        gallery: {
+          openImage: 'Open frame',
+          closeImage: 'Close frame',
+          captions: ['ACTION', 'MOVEMENT', 'DETAIL', 'EMOTION', 'TEAM', 'MOMENT', 'COMPETITION'],
+        },
       },
     },
     transition: { statement: ['After movement comes silence.', 'The same instinct remains.'] },

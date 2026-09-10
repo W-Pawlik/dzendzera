@@ -351,6 +351,29 @@
   }
 }
 
+/* Mobile navigation borrows Vanta's floating-panel rhythm while keeping Dzendzera's
+ * square geometry and dark, unrounded surface. Desktop navbar geometry is unchanged. */
+@media (max-width: 63.999rem) {
+  header[data-scrolled='true'] {
+    top: 1rem;
+    border-bottom-color: transparent;
+    background-color: transparent;
+  }
+
+  header[data-scrolled='true'] > div {
+    max-width: none;
+    margin-inline: 1rem;
+    border: 1px solid var(--color-line);
+    background-color: color-mix(in srgb, var(--color-canvas) 92%, transparent);
+    padding-inline: 1rem;
+    backdrop-filter: blur(20px);
+  }
+
+  header[data-scrolled='true'] > div > div {
+    height: var(--navbar-height-scrolled);
+  }
+}
+
 /**
  * Reduced motion: everything above collapses to "already there". The global block in
  * base.css shortens durations, but an animation that starts from `opacity: 0` still has
